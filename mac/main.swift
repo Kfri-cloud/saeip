@@ -22,7 +22,10 @@ class Panel:NSPanel { override var canBecomeKey:Bool {true} }
 class App:NSObject, NSApplicationDelegate, AVSpeechSynthesizerDelegate {
     let speech=AVSpeechSynthesizer()
     let tray=NSStatusBar.system.statusItem(withLength:NSStatusItem.variableLength)
-    let bar=Panel(), book=Panel(), settings=Panel()
+    static func panel()->Panel {
+        Panel(contentRect:NSRect(x:0,y:0,width:100,height:100),styleMask:[.titled,.nonactivatingPanel,.fullSizeContentView],backing:.buffered,defer:false)
+    }
+    let bar=App.panel(), book=App.panel(), settings=App.panel()
     let mode=NSPopUpButton(), category=NSPopUpButton(), rate=NSPopUpButton()
     let ko=NSPopUpButton(), en=NSPopUpButton()
     let volume=NSSlider(value:0.9,minValue:0,maxValue:1,target:nil,action:nil)
@@ -151,6 +154,8 @@ class App:NSObject, NSApplicationDelegate, AVSpeechSynthesizerDelegate {
             openBook();query.stringValue="inflation";category.selectItem(withTitle:"상식");search()
             precondition(display.string.contains("인플레이션"))
             closeBook();options();closeOptions()
+            var compileError:NSDictionary?
+            guard bridge("read",id,true)?.compileAndReturnError(&compileError)==true else {fatalError("AppleScript compilation failed. \(String(describing:compileError))")}
             print("Floating bar, dictionary, settings smoke test passed")
             exit(0)
         }
@@ -282,19 +287,20 @@ class App:NSObject, NSApplicationDelegate, AVSpeechSynthesizerDelegate {
         return try? JSONDecoder().decode(Reply.self,from:data)
     }
     func poll(){
-        if busy || paused || (!running && !book.isVisible){return}
+        if Date() < lastCheck || busy || paused || (!running && !book.isVisible){return}
         if !chromeOpen {
             if running {stop();hint.stringValue="Chrome에서 일반 웹페이지를 먼저 열어 주세요."}
             return
         }
         let front=NSWorkspace.shared.frontmostApplication?.bundleIdentifier
         if front != "com.google.Chrome" && front != Bundle.main.bundleIdentifier {
-            if running && current != nil {pauseRead()}
+            if running && current != nil {pauseRead();hint.stringValue="다른 앱으로 이동해 멈췄어요. Chrome에서 계속을 누르세요."}
             return
         }
         busy=true;defer{busy=false}
-        let action=running ? (waiting ? "next":"read"):"lookup"
+        let action=running ? (waiting ? "next":(current == nil ? "read":"watch")):"lookup"
         guard let reply=call(action),reply.status != "restricted" else{
+            lastCheck=Date().addingTimeInterval(3)
             if running {stop()}
             hint.stringValue="일반 웹페이지와 Chrome 권한을 확인하세요.    →"
             return

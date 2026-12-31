@@ -4,12 +4,13 @@ on:
   push:
     paths:
       - 'mac/**'
+      - '!mac/*.md'
       - '.github/workflows/mac.yml'
 permissions:
   contents: read
 jobs:
   mac:
-    runs-on: macos-15
+    runs-on: macos-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4

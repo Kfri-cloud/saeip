@@ -8,10 +8,13 @@
  const node=range?.startContainer, start=range?.startOffset, chosen=sel.toString().trim();
  const editable=node?.parentElement?.closest("input,textarea,[contenteditable=true]");
  if(!state||state.id!==session){
-   if(action==="next"||action==="check")return JSON.stringify({status:"end"});
+   if(action==="next"||action==="watch")return JSON.stringify({status:"end"});
    clear();state=window[key]={id:session,lines:[],pos:-1};
  }
- if(action==="check")return empty();
+ if(action==="read"&&!state.cleanup){
+   state.cleanup=true;
+   document.addEventListener("visibilitychange",()=>{if(document.hidden && window[key]===state){clear();delete window[key]}},{once:true});
+ }
  if(action!=="next"){
    if(document.querySelector(":active:not(html,body)")||editable)return empty();
    if(!chosen){state.last=null;return empty()}
