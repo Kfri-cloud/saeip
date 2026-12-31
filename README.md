@@ -44,17 +44,22 @@
 
 ## 사전 사용법
 
-**v2 확장판**에서 단어를 드래그하면 뜻을 바로 찾을 수 있습니다. 영상에서 **주황색**은 마우스 왼쪽 버튼을 누르고 있는 동안 표시됩니다.
+**단어를 더블클릭 → 선택된 단어 위에서 다시 꾹 누르기 → 왼쪽으로 당겨 놓기**
 
-![새잎 사전 사용법. 왼쪽 버튼을 누른 채 beautiful의 첫 글자부터 끝까지 끌고 놓으면 사전에 아름다운이 표시됩니다.](docs/images/dictionary-drag.gif)
+![Chrome에서 beautiful을 두 번 클릭해 선택한 뒤 왼쪽 버튼을 다시 누르고 왼쪽으로 당겨 놓으면 새잎에 아름다운이 뜹니다.](docs/images/dictionary-pull.gif)
 
-[14초 영상 크게 보기 · MP4](https://github.com/Kfri-cloud/saeip/raw/refs/heads/main/docs/images/dictionary-drag.mp4)
+[16초 영상 크게 보기 · MP4](https://github.com/Kfri-cloud/saeip/raw/refs/heads/main/docs/images/dictionary-pull.mp4)
 
-1. **Esc**로 본문 읽기를 멈추고 **영어 공부** 모드에서 **사전**을 엽니다.
-2. Chrome에서 첫 글자 **b** 앞에 커서를 놓고 **마우스 왼쪽 버튼을 누른 채** 마지막 글자 **l**까지 오른쪽으로 끕니다.
-3. 단어 전체가 파랗게 선택되면 **버튼을 놓으세요.** 사전에 **아름다운**이 뜹니다. 소리가 궁금하면 **영어 발음 듣기**를 누르세요.
+1. **v2 확장판**에서 **Esc**로 읽기를 멈추고 **영어 공부** 모드의 **사전**을 엽니다.
+2. Chrome에서 **beautiful**을 **더블클릭**하세요. 단어 전체가 파랗게 선택됩니다. 이때는 아직 검색되지 않습니다.
+3. **파랗게 선택된 글자 위에서** 마우스 왼쪽 버튼을 다시 꾹 누르고 **왼쪽으로 당기세요.**
+4. 버튼을 놓으면 사전에 **아름다운**과 예문이 뜹니다. 발음은 **영어 발음 듣기**로 확인하세요.
+
+영상의 **①, ②**는 더블클릭을 천천히 보여 줍니다. 마우스 그림의 **주황색**은 왼쪽 버튼을 누르고 있다는 표시입니다.
 
 **여기서 연습해 보세요.** What a beautiful day!
+
+[더블클릭 없이 첫 글자부터 끝까지 드래그하는 방법 보기 · MP4](https://github.com/Kfri-cloud/saeip/raw/refs/heads/main/docs/images/dictionary-drag.mp4)
 
 ## v2 확장판 · 모드별 사전
 
