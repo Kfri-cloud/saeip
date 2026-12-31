@@ -1,4 +1,4 @@
-﻿새잎 2.1.1 · 구성 요소
+새잎 2.2.0 · 구성 요소
 
 이 앱은 AI로 합성한 음성을 재생합니다.
 Supertonic 3 모델은 BigScience Open RAIL-M의 적용을 받습니다. 사용 및 재배포 시 제5조와 부속서 A의 제한 사항은 의무 조건입니다. 원문은 data/model/LICENSE에 있습니다.
