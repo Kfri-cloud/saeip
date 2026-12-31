@@ -1,37 +1,65 @@
-<p align="center">
-  <a href="https://raw.githubusercontent.com/Kfri-cloud/saeip/main/docs/images/Saeip-logo.png"><img src="docs/images/Saeip-logo.png" width="112" height="112" alt="새잎 로고 · 연두색 잎사귀 속 음성 파형"></a>
-</p>
-
 # 새잎 · Chrome 웹페이지 읽기
 
-**▶ 읽기 시작**을 누르고 Chrome에서 단어를 드래그하세요. 그 위치부터 한국어와 영어로 읽고, 읽는 문단을 연두색으로 표시합니다. 음성 합성은 PC에서 실행됩니다.
+[![새잎 홍보 영상 미리보기 · 클릭하면 전체 MP4를 다운로드합니다](https://raw.githubusercontent.com/Kfri-cloud/saeip/main/docs/images/saeip-promo.gif)](https://github.com/Kfri-cloud/saeip/releases/download/v1.0.0/Saeip-promo-ko.mp4)
 
-[Windows·Mac 다운로드 모음](https://github.com/Kfri-cloud/saeip/releases/tag/v1.0.0) · 기존 v1.0.0 배포 페이지 상단에서 원하는 버전을 선택하세요.
+**[홍보 영상 다운로드 · 2분 3초 · MP4 · 8.8 MB](https://github.com/Kfri-cloud/saeip/releases/download/v1.0.0/Saeip-promo-ko.mp4)**　·　[한국어 자막 SRT](https://github.com/Kfri-cloud/saeip/releases/download/v1.0.0/Saeip-promo-ko.srt)
+
+위 15초 미리보기는 무음입니다. 전체 영상에는 한국어 내레이션과 자막이 들어 있습니다.
+
+`00:08` 버전 선택　·　`00:17` Mac 연결　·　`00:30` 읽기　·　`00:51` 음성 설정　·　`01:04` 사전 사용법
+
+[통합 배포 페이지](https://github.com/Kfri-cloud/saeip/releases/tag/v1.0.0) · [처음 사용하기](#처음-사용하기) · [사전 사용법](#사전-사용법) · [상식 사전](#상식-사전)
+
+## 새잎 다운로드
+
+**Windows**에서 주로 글을 듣는다면 **v1 경량판**, 웹에서 단어 뜻도 바로 찾으려면 **v2 확장판**을 고르세요. **macOS는 v2 확장판 베타만 제공합니다.**
+
+| 운영체제 | 다운로드 | 용량 |
+| --- | --- | ---: |
+| Windows x64 | [v1.1.1 경량판 · ZIP](https://github.com/Kfri-cloud/saeip/releases/download/v1.1.1/Saeip-Lite-v1.1.1-win-x64.zip) | 416.8 MB |
+| Windows x64 | [v2.2.0 확장판 · ZIP](https://github.com/Kfri-cloud/saeip/releases/download/v2.2.0/Saeip-v2.2.0-win-x64.zip) | 427.0 MB |
+| macOS 13 이상 · Apple Silicon 및 Intel | [v2 확장판 베타 1 · ZIP](https://github.com/Kfri-cloud/saeip/releases/download/mac-v2.2.0-beta.1/Saeip-macOS-universal.zip) | 11.6 MB |
+
+## 처음 사용하기
+
+1. **앱을 실행하세요.** Windows에서는 ZIP을 모두 풀고 `Saeip` 폴더의 `새잎.exe`를 엽니다. v2를 처음 켜면 **프로그램 아이콘 표시**를 선택하세요. Mac에서는 `새잎.app`을 응용 프로그램으로 옮긴 뒤 [Chrome 연결 방법](https://github.com/Kfri-cloud/saeip/blob/main/mac/README.md#처음-실행하기)을 따라 주세요. Mac 베타는 Apple 공증을 받지 않았습니다.
+2. **듣고 싶은 곳을 고르세요.** Chrome에서 [연습 글](https://github.com/Kfri-cloud/saeip/blob/main/docs/practice.md)을 열고 상단 바의 **▶ 읽기 시작**을 누른 뒤 ‘천천히’를 드래그하세요. ‘천천히 걸었다’부터 읽고 현재 문단이 연두색으로 표시됩니다.
+3. **속도와 음량을 맞추세요.** Windows에서는 배속 메뉴와 스피커 버튼을, Mac에서는 배속 메뉴와 **음성 설정**을 사용하세요. 멈추려면 Windows에서 **Esc**, Mac에서 **읽기 정지**를 누르세요.
+
+### 단어 뜻 찾기
+
+읽기를 멈춘 뒤 아래 방법으로 `beautiful`을 찾아보세요.
+
+| 버전 | 검색 방법 |
+| --- | --- |
+| Windows v1 | **영어 공부 → 영어 사전 · 예문 듣기**에서 직접 입력합니다. 영어 사전만 있습니다. |
+| Windows v2 | **영어 공부 → 사전**을 엽니다. 단어를 **더블클릭**하고 선택된 글자 위에서 왼쪽 버튼을 다시 **꾹 누른 채 왼쪽으로 당겼다가 놓으세요.** |
+| Mac v2 | **사전 → 영어 공부**를 고릅니다. Chrome에서 단어를 더블클릭하거나 드래그해 선택하면 바로 검색됩니다. |
+
+v2에서는 컴공의 `deadlock`, 머신러닝의 `분산`, 상식의 `inflation`도 찾아보세요.
+
+[그림으로 보는 Windows 사용법](https://github.com/Kfri-cloud/saeip/blob/main/docs/guide.md) · [Mac 사용법](https://github.com/Kfri-cloud/saeip/blob/main/mac/README.md) · [사전 시연 4개](https://github.com/Kfri-cloud/saeip#사전-사용법)
 
 ## macOS 다운로드
 
-**macOS에서는 현재 v2 확장판 베타만 제공합니다.** Windows에서는 v1 경량판과 v2 확장판 중에서 선택할 수 있습니다.
+[Mac v2 베타 릴리스와 체크섬](https://github.com/Kfri-cloud/saeip/releases/tag/mac-v2.2.0-beta.1) · [설치와 권한 설정](mac/README.md)
 
-**[새잎 Mac v2 확장판 베타 1 다운로드 · ZIP 11.6 MB](https://github.com/Kfri-cloud/saeip/releases/download/mac-v2.2.0-beta.1/Saeip-macOS-universal.zip)** · [맥 설치와 사용법](mac/README.md) · [체크섬과 릴리스](https://github.com/Kfri-cloud/saeip/releases/tag/mac-v2.2.0-beta.1)
-
-macOS 13 이상에서 Apple Silicon과 Intel 모두 같은 **새잎.app**을 사용합니다. 일반 읽기와 영어·컴공·머신러닝·수학·상식 사전을 한 앱에 담았습니다. macOS에 설치된 음성을 사용합니다.
-
-ZIP을 풀고 **새잎.app**을 응용 프로그램으로 옮겨 실행하세요. Chrome에서 **보기 → 개발자 → Apple 이벤트의 자바스크립트 허용**을 켜고, 새잎에서 **읽기 시작**을 누른 뒤 Chrome 제어를 승인하세요. 이 설정은 다른 자동화 앱에도 영향을 줍니다. 베타는 임시 서명만 있고 Apple 공증은 없습니다. [실행이 차단될 때](mac/README.md#처음-실행하기)
-
-아래 설치 과정과 시연 화면은 Windows판 기준입니다. Mac에서는 사전 창을 열고 단어를 선택하면 바로 검색합니다.
+macOS 13 이상에서 Apple Silicon과 Intel 모두 같은 앱을 사용합니다. Mac에 설치된 한국어·영어 음성으로 읽습니다. Chrome의 **보기 → 개발자 → Apple 이벤트의 자바스크립트 허용**을 켜고 새잎의 Chrome 제어 요청을 승인하세요. 이 설정은 다른 자동화 앱에도 영향을 줍니다.
 
 ## Windows x64 다운로드
 
-| 버전 | ZIP 다운로드 | 압축 해제 후 | 이런 분께 추천해요 |
-| --- | ---: | ---: | --- |
-| **[v1.1.1 Lite 경량판](https://github.com/Kfri-cloud/saeip/releases/download/v1.1.1/Saeip-Lite-v1.1.1-win-x64.zip)** | **416.8 MB** | 523.9 MB | 일반·컴공·영어 공부 모드로 웹 글을 듣고 싶은 분 |
-| **[v2.2.0 확장판](https://github.com/Kfri-cloud/saeip/releases/download/v2.2.0/Saeip-v2.2.0-win-x64.zip)** | **427.0 MB** | 537.6 MB | 읽다가 단어와 전공 개념을 찾아보거나 백그라운드 실행이 필요한 분 |
+[경량판 릴리스와 체크섬](https://github.com/Kfri-cloud/saeip/releases/tag/v1.1.1) · [확장판 릴리스와 체크섬](https://github.com/Kfri-cloud/saeip/releases/tag/v2.2.0) · [v1 시연](#v1-lite-사용법)
 
-**[상식 사전](#상식-사전)은 v2 확장판에서 제공합니다.** 한글·영어·약자로 13개 분야의 용어 156개를 검색할 수 있습니다.
+![Windows v2 상단 바](docs/images/bar21.png)
 
-**v1 Lite**는 실행하면 상단 바가 바로 열립니다. GitHub README를 읽다가 화면이 갑자기 위로 튀는 문제도 수정했습니다. 배속·음량·목소리 조절, 문단 강조, 자동 스크롤, 컴공 명령어 발음, 영어 반복 듣기를 지원합니다. 사전은 **영어 공부 ▾ → 영어 사전 · 예문 듣기** 한 가지입니다. 단어를 직접 입력해 발음을 확인하고 학습 카드 150개의 뜻과 예문을 볼 수 있습니다.
+첫 재생은 음성 모델을 준비하느라 몇 초 걸릴 수 있습니다. 드래그에 반응이 없으면 본문을 선택한 상태에서 **Ctrl + Alt + R**을 누르세요. 평소처럼 글을 복사하려면 **Esc**로 읽기를 멈추고 사전 창을 닫으세요.
 
-**v2는 기능과 사전 데이터가 늘어난 더 무거운 버전입니다.** ZIP은 약 10.2 MB, 압축을 풀면 약 13.7 MB 더 큽니다. 두 버전에 같은 오프라인 음성 모델이 들어 있어 경량판도 400 MB를 넘습니다. 용량은 1 MB를 100만 바이트로 계산한 파일 크기이며 실행 중 메모리 사용량은 비교하지 않았습니다.
+<details>
+<summary>Windows 버전별 용량과 사전 비교</summary>
+
+두 버전 모두 오프라인 음성 모델을 포함합니다. 압축을 풀면 v1은 523.9 MB, v2는 537.6 MB입니다. v2는 ZIP 기준 10.2 MB, 압축 해제 후 13.7 MB 더 큽니다. 용량은 파일 크기이며 실행 중 메모리 사용량은 비교하지 않았습니다.
+
+v1은 일반·컴공·영어 공부 모드와 영어 학습 카드 150개를 제공합니다. 두 버전 모두 배속, 음량, 목소리 조절, 문단 강조, 자동 스크롤, 컴공 명령어 발음과 영어 반복 듣기를 지원합니다.
 
 | v2 확장판의 추가 기능 | 사용 예시 |
 | --- | --- |
@@ -40,23 +68,9 @@ ZIP을 풀고 **새잎.app**을 응용 프로그램으로 옮겨 실행하세요
 | 머신러닝 모드 | 머신러닝 개념 84개와 수학·통계 41개를 함께 찾습니다. 분산을 선택하면 variance와 계산 예시가 나옵니다. |
 | 백그라운드 실행 | 시작할 때 상단 바를 띄우거나 알림 영역에만 표시할 수 있습니다. |
 
-[경량판 릴리스와 체크섬](https://github.com/Kfri-cloud/saeip/releases/tag/v1.1.1) · [확장판 릴리스와 체크섬](https://github.com/Kfri-cloud/saeip/releases/tag/v2.2.0) · [v1 읽기 영상](#v1-lite-사용법) · [v2 사전 영상](#사전-사용법) · [그림 사용법](docs/guide.md) · [연습용 웹페이지](docs/practice.md)
+</details>
 
-## 처음 사용하기
-
-1. 원하는 ZIP **전체**를 풀고 Saeip 폴더의 **새잎.exe**를 실행하세요. Python과 음성 모델이 포함돼 있어 별도 계정이나 API 키가 필요 없습니다.
-2. **v1 Lite**는 바로 상단 바가 열립니다. **v2**는 시작 창에서 **프로그램 아이콘 표시**를 고르세요. 스피커에 ×가 보이면 음소거를 해제하세요.
-3. **▶ 읽기 시작**을 누른 뒤 [연습용 글](docs/practice.md)에서 ‘천천히’를 드래그하세요. ‘천천히 걸었다’부터 들리면 **Esc**로 멈춰 보세요.
-
-![새잎 v2 상단 바. v1 Lite에는 사전 버튼이 없습니다.](docs/images/bar21.png)
-
-| 하고 싶은 일 | 상단 바에서 | Chrome에서 |
-| --- | --- | --- |
-| 본문 듣기 | **▶ 읽기 시작** 클릭 | ‘천천히’를 드래그하면 ‘천천히 걸었다’부터 이어서 읽습니다. |
-| 단어 뜻 찾기 · v2 전용 | **Esc**로 읽기 정지 → 모드 선택 → **사전** 열기 | 단어나 짧은 표현을 드래그하면 검색 결과가 바뀝니다. |
-| 평소처럼 글 선택하기 | **Esc**로 읽기 정지 → v2라면 열린 사전 닫기 | 글을 선택해 복사할 수 있습니다. |
-
-사전이 열려 있어도 읽기를 켜면 낭독이 우선합니다. 드래그를 놓쳤다면 글을 선택한 상태에서 **Ctrl + Alt + R**을 누르세요. 첫 재생은 음성 모델을 준비하느라 몇 초 걸릴 수 있습니다.
+아래 화면과 조작 설명은 Windows 기준입니다. Mac에서는 사전 창을 열고 단어만 선택하세요.
 
 ## 상식 사전
 
