@@ -1,0 +1,13 @@
+﻿새잎 1.0.0 · 구성 요소
+
+이 앱은 AI로 합성한 음성을 재생합니다.
+Supertonic 3 모델은 BigScience Open RAIL-M의 적용을 받습니다. 사용 및 재배포 시 제5조와 부속서 A의 제한 사항은 의무 조건입니다. 원문은 data/model/LICENSE에 있습니다.
+https://huggingface.co/Supertone/supertonic-3
+
+CMU Pronouncing Dictionary · Carnegie Mellon University · data/CMU-LICENSE.txt
+NAudio 1.10.0 · © Mark Heath 2020 and contributors · Microsoft Public License · data/NAudio-license.txt
+Python 3.14.7 embeddable x64 · Python Software Foundation · runtime/LICENSE.txt
+Supertonic Python 1.3.1 · Supertone Inc. · MIT · data/lib/supertonic-1.3.1.dist-info/licenses
+NumPy 2.6.0 · data/lib/numpy-2.6.0.dist-info/licenses
+ONNX Runtime 1.32.0 · Microsoft · data/lib/onnxruntime/LICENSE and ThirdPartyNotices.txt
+Packaging 26.4 · data/lib/packaging-26.4.dist-info/licenses
