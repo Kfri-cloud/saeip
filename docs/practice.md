@@ -22,6 +22,15 @@ Take your time. The train leaves in an hour.
 
 We can pick up where we left off. Would you like to read the next paragraph together?
 
+## 드래그 사전 연습
+
+Esc를 누르고 사전을 여세요. 각 모드에서 아래 단어를 하나씩 선택해 보세요.
+
+- 컴공 모드에서 CPU, BFS, git status
+- 머신러닝 모드에서 CNN, 역전파, 과적합
+- 같은 머신러닝 모드에서 분산, variance, σ²
+- 영어 공부 모드에서 apple, 사과
+
 ## 디자인 모드
 
 Figma에서 UI를 만들고 UX를 점검해 봅시다.
