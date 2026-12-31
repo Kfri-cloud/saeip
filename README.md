@@ -24,7 +24,7 @@
 | 머신러닝 모드 | 머신러닝 개념 84개와 수학·통계 41개를 함께 찾습니다. 분산을 선택하면 variance와 계산 예시가 나옵니다. |
 | 백그라운드 실행 | 시작할 때 상단 바를 띄우거나 알림 영역에만 표시할 수 있습니다. |
 
-[경량판 릴리스와 체크섬](https://github.com/Kfri-cloud/saeip/releases/tag/v1.0.1) · [확장판 릴리스와 체크섬](https://github.com/Kfri-cloud/saeip/releases/tag/v2.1.0) · [그림 사용법](docs/guide.md) · [연습용 웹페이지](docs/practice.md)
+[경량판 릴리스와 체크섬](https://github.com/Kfri-cloud/saeip/releases/tag/v1.0.1) · [확장판 릴리스와 체크섬](https://github.com/Kfri-cloud/saeip/releases/tag/v2.1.0) · [사전 사용법 영상](#사전-사용법) · [그림 사용법](docs/guide.md) · [연습용 웹페이지](docs/practice.md)
 
 ## 처음 사용하기
 
@@ -41,6 +41,20 @@
 | 평소처럼 글 선택하기 | **Esc**로 읽기 정지 → v2라면 열린 사전 닫기 | 글을 선택해 복사할 수 있습니다. |
 
 사전이 열려 있어도 읽기를 켜면 낭독이 우선합니다. 드래그를 놓쳤다면 글을 선택한 상태에서 **Ctrl + Alt + R**을 누르세요. 첫 재생은 음성 모델을 준비하느라 몇 초 걸릴 수 있습니다.
+
+## 사전 사용법
+
+**v2 확장판**에서 단어를 드래그하면 뜻을 바로 찾을 수 있습니다. 영상에서 **주황색**은 마우스 왼쪽 버튼을 누르고 있는 동안 표시됩니다.
+
+![새잎 사전 사용법. 왼쪽 버튼을 누른 채 beautiful의 첫 글자부터 끝까지 끌고 놓으면 사전에 아름다운이 표시됩니다.](docs/images/dictionary-drag.gif)
+
+[14초 영상 크게 보기 · MP4](https://github.com/Kfri-cloud/saeip/raw/refs/heads/main/docs/images/dictionary-drag.mp4)
+
+1. **Esc**로 본문 읽기를 멈추고 **영어 공부** 모드에서 **사전**을 엽니다.
+2. Chrome에서 첫 글자 **b** 앞에 커서를 놓고 **마우스 왼쪽 버튼을 누른 채** 마지막 글자 **l**까지 오른쪽으로 끕니다.
+3. 단어 전체가 파랗게 선택되면 **버튼을 놓으세요.** 사전에 **아름다운**이 뜹니다. 소리가 궁금하면 **영어 발음 듣기**를 누르세요.
+
+**여기서 연습해 보세요.** What a beautiful day!
 
 ## v2 확장판 · 모드별 사전
 
