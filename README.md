@@ -10,10 +10,10 @@
 
 | 버전 | ZIP 다운로드 | 압축 해제 후 | 이런 분께 추천해요 |
 | --- | ---: | ---: | --- |
-| **[v1.0.1 Lite 경량판](https://github.com/Kfri-cloud/saeip/releases/download/v1.0.1/Saeip-Lite-v1.0.1-win-x64.zip)** | **416.8 MB** | 523.9 MB | 상단 바를 바로 열고 웹 글과 GitHub README를 듣고 싶은 분 |
-| **[v2.1.0 확장판](https://github.com/Kfri-cloud/saeip/releases/download/v2.1.0/Saeip-v2.1.0-win-x64.zip)** | **427.0 MB** | 537.6 MB | 읽다가 단어와 전공 개념을 찾아보거나 백그라운드 실행이 필요한 분 |
+| **[v1.0.2 Lite 경량판](https://github.com/Kfri-cloud/saeip/releases/download/v1.0.2/Saeip-Lite-v1.0.2-win-x64.zip)** | **416.8 MB** | 523.9 MB | 상단 바를 바로 열고 웹 글과 GitHub README를 듣고 싶은 분 |
+| **[v2.1.1 확장판](https://github.com/Kfri-cloud/saeip/releases/download/v2.1.1/Saeip-v2.1.1-win-x64.zip)** | **427.0 MB** | 537.6 MB | 읽다가 단어와 전공 개념을 찾아보거나 백그라운드 실행이 필요한 분 |
 
-**v1 Lite**는 기존 v1에 GitHub README를 읽을 때 화면이 갑자기 위로 튀는 문제만 수정했습니다. 배속·음량·목소리 조절, 문단 강조, 자동 스크롤, 컴공 명령어 발음, 영어 반복 듣기와 기본 학습 카드를 그대로 제공합니다.
+**v1 Lite**는 실행하면 상단 바가 바로 열립니다. GitHub README를 읽다가 화면이 갑자기 위로 튀는 문제도 수정했습니다. 배속·음량·목소리 조절, 문단 강조, 자동 스크롤, 컴공 명령어 발음, 영어 반복 듣기와 기본 학습 카드를 그대로 제공합니다.
 
 **v2는 기능과 사전 데이터가 늘어난 더 무거운 버전입니다.** ZIP은 약 10.2 MB, 압축을 풀면 약 13.7 MB 더 큽니다. 두 버전에 같은 오프라인 음성 모델이 들어 있어 경량판도 400 MB를 넘습니다. 용량은 1 MB를 100만 바이트로 계산한 파일 크기이며 실행 중 메모리 사용량은 비교하지 않았습니다.
 
@@ -24,7 +24,7 @@
 | 머신러닝 모드 | 머신러닝 개념 84개와 수학·통계 41개를 함께 찾습니다. 분산을 선택하면 variance와 계산 예시가 나옵니다. |
 | 백그라운드 실행 | 시작할 때 상단 바를 띄우거나 알림 영역에만 표시할 수 있습니다. |
 
-[경량판 릴리스와 체크섬](https://github.com/Kfri-cloud/saeip/releases/tag/v1.0.1) · [확장판 릴리스와 체크섬](https://github.com/Kfri-cloud/saeip/releases/tag/v2.1.0) · [사전 사용법 영상](#사전-사용법) · [그림 사용법](docs/guide.md) · [연습용 웹페이지](docs/practice.md)
+[경량판 릴리스와 체크섬](https://github.com/Kfri-cloud/saeip/releases/tag/v1.0.2) · [확장판 릴리스와 체크섬](https://github.com/Kfri-cloud/saeip/releases/tag/v2.1.1) · [사전 사용법 영상](#사전-사용법) · [그림 사용법](docs/guide.md) · [연습용 웹페이지](docs/practice.md)
 
 ## 처음 사용하기
 
@@ -32,7 +32,7 @@
 2. **v1 Lite**는 바로 상단 바가 열립니다. **v2**는 시작 창에서 **프로그램 아이콘 표시**를 고르세요. 스피커에 ×가 보이면 음소거를 해제하세요.
 3. **▶ 읽기 시작**을 누른 뒤 [연습용 글](docs/practice.md)에서 ‘천천히’를 드래그하세요. ‘천천히 걸었다’부터 들리면 **Esc**로 멈춰 보세요.
 
-![새잎 v2.1.0 상단 바. v1 Lite에는 사전 버튼이 없습니다.](docs/images/bar21.png)
+![새잎 v2.1.1 상단 바. v1 Lite에는 사전 버튼이 없습니다.](docs/images/bar21.png)
 
 | 하고 싶은 일 | 상단 바에서 | Chrome에서 |
 | --- | --- | --- |
@@ -44,22 +44,37 @@
 
 ## 사전 사용법
 
-**단어를 더블클릭 → 선택된 단어 위에서 다시 꾹 누르기 → 왼쪽으로 당겨 놓기**
+**더블클릭으로 단어 선택 → 선택된 글자 위에서 왼쪽 버튼을 꾹 누르기 → 왼쪽으로 당겨 놓기**
 
-![Chrome에서 beautiful을 두 번 클릭해 선택한 뒤 왼쪽 버튼을 다시 누르고 왼쪽으로 당겨 놓으면 새잎에 아름다운이 뜹니다.](docs/images/dictionary-pull.gif)
+1. **v2 확장판**에서 **Esc**로 읽기를 멈추세요. 상단 바에서 원하는 모드를 고르고 **사전**을 엽니다.
+2. Chrome에서 단어를 두 번 클릭하세요. 단어가 파랗게 선택되면 그 위에서 마우스 왼쪽 버튼을 다시 누르세요.
+3. 누른 채 왼쪽으로 당겼다가 놓으면 오른쪽 사전에서 뜻을 볼 수 있습니다. **영어 발음 듣기**로 소리도 확인하세요.
 
-[16초 영상 크게 보기 · MP4](https://github.com/Kfri-cloud/saeip/raw/refs/heads/main/docs/images/dictionary-pull.mp4)
+영상에서 **①, ②**는 두 번의 클릭을, **주황색**은 왼쪽 버튼을 누른 상태를 나타냅니다. 세 예시 모두 사전 창과 단어를 한 화면에 담았습니다.
 
-1. **v2 확장판**에서 **Esc**로 읽기를 멈추고 **영어 공부** 모드의 **사전**을 엽니다.
-2. Chrome에서 **beautiful**을 **더블클릭**하세요. 단어 전체가 파랗게 선택됩니다. 이때는 아직 검색되지 않습니다.
-3. **파랗게 선택된 글자 위에서** 마우스 왼쪽 버튼을 다시 꾹 누르고 **왼쪽으로 당기세요.**
-4. 버튼을 놓으면 사전에 **아름다운**과 예문이 뜹니다. 발음은 **영어 발음 듣기**로 확인하세요.
+### 예시 1 · 영어 공부
 
-영상의 **①, ②**는 더블클릭을 천천히 보여 줍니다. 마우스 그림의 **주황색**은 왼쪽 버튼을 누르고 있다는 표시입니다.
+**beautiful → 아름다운** · [16초 영상 보기 · MP4](https://github.com/Kfri-cloud/saeip/raw/refs/heads/main/docs/images/dictionary-full-view.mp4)
 
-**여기서 연습해 보세요.** What a beautiful day!
+![영어 공부 모드에서 beautiful 단어를 두 번 클릭한 뒤 왼쪽으로 당겨 아름다운 검색 결과를 확인하는 모습](docs/images/dictionary-full-view.gif)
 
-[더블클릭 없이 첫 글자부터 끝까지 드래그하는 방법 보기 · MP4](https://github.com/Kfri-cloud/saeip/raw/refs/heads/main/docs/images/dictionary-drag.mp4)
+**직접 연습하기**　What a beautiful day!
+
+### 예시 2 · 컴공 CS
+
+**deadlock → 교착 상태** · [16초 영상 보기 · MP4](https://github.com/Kfri-cloud/saeip/raw/refs/heads/main/docs/images/dictionary-cs.mp4)
+
+![컴공 CS 모드에서 deadlock 단어를 두 번 클릭한 뒤 왼쪽으로 당겨 교착 상태 검색 결과를 확인하는 모습](docs/images/dictionary-cs.gif)
+
+**직접 연습하기**　Two processes are in a deadlock.
+
+### 예시 3 · 머신러닝
+
+**overfitting → 과적합** · [16초 영상 보기 · MP4](https://github.com/Kfri-cloud/saeip/raw/refs/heads/main/docs/images/dictionary-ml.mp4)
+
+![머신러닝 모드에서 overfitting 단어를 두 번 클릭한 뒤 왼쪽으로 당겨 과적합 검색 결과를 확인하는 모습](docs/images/dictionary-ml.gif)
+
+**직접 연습하기**　Early stopping can reduce overfitting.
 
 ## v2 확장판 · 모드별 사전
 
@@ -114,19 +129,12 @@ v2 컴공 모드에서는 링크에 표시된 글을 읽고 단독 웹 주소와
 
 ## 목소리와 읽기 설정
 
-배속 메뉴에서 **0.75~2배**, 목소리 10종, 자동 스크롤을 설정합니다. 스피커로 새잎의 음량만 조절할 수 있습니다. 영어 공부 모드에서는 구간 반복을 켤 수 있고 **＋ 새 모드 만들기**로 나만의 발음 규칙도 추가할 수 있습니다.
+배속 메뉴에서 **0.75~2배**, 목소리 10종, 자동 스크롤을 설정합니다. 스피커로 새잎의 음량만 조절할 수 있습니다. 영어 공부 모드에서는 구간 반복을 켤 수 있습니다. 이전 버전에서 저장한 모드는 계속 선택하고 발음을 편집할 수 있습니다.
 
 <details>
 <summary>배속 · 목소리 · 음량 · 자동 스크롤</summary>
 
 ![배속과 음량 설정 방법](docs/images/sound.png)
-
-</details>
-
-<details>
-<summary>새 모드 만들기 · 나만의 발음 등록</summary>
-
-![디자인 모드 발음 규칙 등록 예시](docs/images/custom.png)
 
 </details>
 

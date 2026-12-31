@@ -31,8 +31,10 @@ Esc를 누르고 사전을 여세요. 각 모드에서 아래 단어를 하나�
 - 같은 머신러닝 모드에서 분산, variance, σ²
 - 영어 공부 모드에서 apple, 사과
 
-## 디자인 모드
+What a beautiful day!
 
-Figma에서 UI를 만들고 UX를 점검해 봅시다.
+Two processes are in a deadlock.
+
+Early stopping can reduce overfitting.
 
 [그림 사용법으로 돌아가기](guide.md)
