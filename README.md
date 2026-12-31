@@ -6,6 +6,16 @@
 
 **▶ 읽기 시작**을 누르고 Chrome에서 단어를 드래그하세요. 그 위치부터 한국어와 영어로 읽고, 읽는 문단을 연두색으로 표시합니다. 음성 합성은 PC에서 실행됩니다.
 
+## macOS 다운로드
+
+**[새잎 Mac 베타 1 다운로드 · ZIP 11.6 MB](https://github.com/Kfri-cloud/saeip/releases/download/mac-v2.2.0-beta.1/Saeip-macOS-universal.zip)** · [맥 설치와 사용법](mac/README.md) · [체크섬과 릴리스](https://github.com/Kfri-cloud/saeip/releases/tag/mac-v2.2.0-beta.1)
+
+macOS 13 이상에서 Apple Silicon과 Intel 모두 같은 **새잎.app**을 사용합니다. 일반 읽기와 영어·컴공·머신러닝·수학·상식 사전을 한 앱에 담았습니다. macOS에 설치된 음성을 사용합니다.
+
+ZIP을 풀고 **새잎.app**을 응용 프로그램으로 옮겨 실행하세요. Chrome에서 **보기 → 개발자 → Apple 이벤트의 자바스크립트 허용**을 켜고, 새잎에서 **읽기 시작**을 누른 뒤 Chrome 제어를 승인하세요. 이 설정은 다른 자동화 앱에도 영향을 줍니다. 베타는 임시 서명만 있고 Apple 공증은 없습니다. [실행이 차단될 때](mac/README.md#처음-실행하기)
+
+아래 설치 과정과 시연 화면은 Windows판 기준입니다. Mac에서는 사전 창을 열고 단어를 선택하면 바로 검색합니다.
+
 ## Windows x64 다운로드
 
 | 버전 | ZIP 다운로드 | 압축 해제 후 | 이런 분께 추천해요 |
