@@ -1,0 +1,37 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+APP="$PWD/build/새잎.app"
+RES="$APP/Contents/Resources"
+mkdir -p "$RES" "$APP/Contents/MacOS" build/AppIcon.iconset
+if [ -z "${DATA:-}" ]; then
+  curl --fail --location --retry 3 -o build/data.zip https://github.com/Kfri-cloud/saeip/releases/download/v2.2.0/Saeip-v2.2.0-win-x64.zip
+  echo '21fbe43004c11c5a16c19be9e309d4f92d143bf8ccdf04773c1cf8ac8b8771eb  build/data.zip' | shasum -a 256 -c -
+  unzip -oq build/data.zip 'Saeip/data/*.sqlite3' 'Saeip/data/*.txt' 'Saeip/data/*.md' -d build
+  DATA=build/Saeip/data
+fi
+python3 prepare.py "$DATA" "$RES"
+cp reader.js "$RES/"
+cp Info.plist "$APP/Contents/"
+for n in 16 32 128 256 512; do
+  for factor in 1 2; do
+    size=$((n * factor))
+    suffix=""; if [[ "$factor" == 2 ]]; then suffix="@2x"; fi
+    sips -z "$size" "$size" ../docs/images/Saeip-logo.png --out "build/AppIcon.iconset/icon_${n}x${n}${suffix}.png" >/dev/null
+  done
+done
+iconutil -c icns build/AppIcon.iconset -o "$RES/AppIcon.icns"
+for arch in arm64 x86_64; do
+  swiftc -swift-version 5 -O -target "$arch-apple-macosx13.0" main.swift Words.swift -o "build/$arch"
+done
+EXE="$APP/Contents/MacOS/Saeip"
+lipo -create build/arm64 build/x86_64 -output "$EXE"
+lipo "$EXE" -verify_arch arm64 x86_64
+codesign --force --sign - "$APP"
+codesign --verify --strict --deep "$APP"
+"$EXE" --test
+"$EXE" --ui-test
+ditto -c -k --keepParent "$APP" build/Saeip-macOS-universal.zip
+cd build
+shasum -a 256 Saeip-macOS-universal.zip > SHA256SUMS.txt
+

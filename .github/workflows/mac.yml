@@ -1,0 +1,28 @@
+name: Mac beta
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'mac/**'
+      - '.github/workflows/mac.yml'
+permissions:
+  contents: read
+jobs:
+  mac:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash mac/build.sh
+      - run: python3 mac/check.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Saeip-Mac
+          path: |
+            mac/build/*.zip
+            !mac/build/data.zip
+            mac/build/SHA256SUMS.txt
+          if-no-files-found: error
+
