@@ -8,7 +8,9 @@
 
 ## macOS 다운로드
 
-**[새잎 Mac 베타 1 다운로드 · ZIP 11.6 MB](https://github.com/Kfri-cloud/saeip/releases/download/mac-v2.2.0-beta.1/Saeip-macOS-universal.zip)** · [맥 설치와 사용법](mac/README.md) · [체크섬과 릴리스](https://github.com/Kfri-cloud/saeip/releases/tag/mac-v2.2.0-beta.1)
+**macOS에서는 현재 v2 확장판 베타만 제공합니다.** Windows에서는 v1 경량판과 v2 확장판 중에서 선택할 수 있습니다.
+
+**[새잎 Mac v2 확장판 베타 1 다운로드 · ZIP 11.6 MB](https://github.com/Kfri-cloud/saeip/releases/download/mac-v2.2.0-beta.1/Saeip-macOS-universal.zip)** · [맥 설치와 사용법](mac/README.md) · [체크섬과 릴리스](https://github.com/Kfri-cloud/saeip/releases/tag/mac-v2.2.0-beta.1)
 
 macOS 13 이상에서 Apple Silicon과 Intel 모두 같은 **새잎.app**을 사용합니다. 일반 읽기와 영어·컴공·머신러닝·수학·상식 사전을 한 앱에 담았습니다. macOS에 설치된 음성을 사용합니다.
 
