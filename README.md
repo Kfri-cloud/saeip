@@ -24,7 +24,7 @@
 | 머신러닝 모드 | 머신러닝 개념 84개와 수학·통계 41개를 함께 찾습니다. 분산을 선택하면 variance와 계산 예시가 나옵니다. |
 | 백그라운드 실행 | 시작할 때 상단 바를 띄우거나 알림 영역에만 표시할 수 있습니다. |
 
-[경량판 릴리스와 체크섬](https://github.com/Kfri-cloud/saeip/releases/tag/v1.0.2) · [확장판 릴리스와 체크섬](https://github.com/Kfri-cloud/saeip/releases/tag/v2.1.1) · [사전 사용법 영상](#사전-사용법) · [그림 사용법](docs/guide.md) · [연습용 웹페이지](docs/practice.md)
+[경량판 릴리스와 체크섬](https://github.com/Kfri-cloud/saeip/releases/tag/v1.0.2) · [확장판 릴리스와 체크섬](https://github.com/Kfri-cloud/saeip/releases/tag/v2.1.1) · [v1 읽기 영상](#v1-lite-사용법) · [v2 사전 영상](#사전-사용법) · [그림 사용법](docs/guide.md) · [연습용 웹페이지](docs/practice.md)
 
 ## 처음 사용하기
 
@@ -41,6 +41,20 @@
 | 평소처럼 글 선택하기 | **Esc**로 읽기 정지 → v2라면 열린 사전 닫기 | 글을 선택해 복사할 수 있습니다. |
 
 사전이 열려 있어도 읽기를 켜면 낭독이 우선합니다. 드래그를 놓쳤다면 글을 선택한 상태에서 **Ctrl + Alt + R**을 누르세요. 첫 재생은 음성 모델을 준비하느라 몇 초 걸릴 수 있습니다.
+
+## v1 Lite 사용법
+
+**컴공 모드에서 CPU와 RAM이 섞인 한글 문장을 읽는 모습입니다.** [새잎의 실제 합성 음성과 함께 보기 · MP4](https://github.com/Kfri-cloud/saeip/raw/refs/heads/main/docs/images/lite-reading.mp4)
+
+![v1 Lite에서 읽기 시작을 누르고 CPU를 드래그하면 연두색 표시가 캐시와 RAM을 설명하는 다음 문단으로 이동합니다.](docs/images/lite-reading.gif)
+
+상단 바에서 **컴공**을 선택하고 **▶ 읽기 시작**을 누르세요. 아래 첫 문장의 **CPU**를 드래그하고 놓으면 그 위치부터 읽습니다. **파란색**은 선택한 단어, **연두색**은 지금 읽는 문단입니다. **Esc**로 멈출 수 있습니다.
+
+> CPU는 캐시에서 필요한 데이터를 찾습니다.
+>
+> 캐시에 없으면 RAM에서 가져올 수 있습니다.
+>
+> 캐시는 데이터에 접근하는 시간을 줄여 줍니다.
 
 ## 사전 사용법
 
