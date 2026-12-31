@@ -6,13 +6,19 @@
 
 Chrome에서 읽기 시작할 단어를 드래그하면 새잎이 그 위치부터 소리 내어 읽습니다. 지금 읽는 문단은 연두색으로 표시하고 문장이 화면 가운데 오도록 스크롤합니다.
 
-**[Windows x64 배포판 다운로드](https://github.com/Kfri-cloud/saeip/releases/latest/download/Saeip-v1.0.0-win-x64.zip)** · [릴리스와 체크섬](https://github.com/Kfri-cloud/saeip/releases/latest)
+**[Windows x64 배포판 다운로드](https://github.com/Kfri-cloud/saeip/releases/download/v2.0.0/Saeip-v2.0.0-win-x64.zip)** · [릴리스와 체크섬](https://github.com/Kfri-cloud/saeip/releases/latest)
 
 **[그림으로 보는 상세 사용법](docs/guide.md)** · [Chrome에서 예문으로 연습하기](docs/practice.md) · [로고 원본 PNG](https://raw.githubusercontent.com/Kfri-cloud/saeip/main/docs/images/Saeip-logo.png)
 
 ![새잎 읽기 예시. 천천히를 선택하면 그 단어부터 읽고 해당 문단 전체에 연두색이 표시됩니다.](docs/images/preview.png)
 
 *새잎 1.0.0 상단 바 캡처에 예문과 선택 영역을 함께 배치한 사용 예시입니다.*
+
+## v2.0.0에서 바뀐 점
+
+컴공 모드에서 GitHub README의 링크는 화면에 보이는 문구로 읽습니다. 단독 웹 주소와 제목 옆의 숨은 Permalink 문구를 건너뜁니다. 재생과 자동 스크롤을 분리해 화면 위치를 계산하는 동안에도 음성을 재생합니다.
+
+자동 스크롤은 읽는 방향으로만 내려갑니다. 앞부분을 다시 들으려면 해당 문장을 직접 드래그하세요. [업데이트 방법과 검증 내용](https://github.com/Kfri-cloud/saeip/releases/tag/v2.0.0)
 
 ## 처음 사용하기
 
