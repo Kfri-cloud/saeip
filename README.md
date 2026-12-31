@@ -2,29 +2,47 @@
   <a href="https://raw.githubusercontent.com/Kfri-cloud/saeip/main/docs/images/Saeip-logo.png"><img src="docs/images/Saeip-logo.png" width="112" height="112" alt="새잎 로고 · 연두색 잎사귀 속 음성 파형"></a>
 </p>
 
-# 새잎 · 웹페이지 읽기와 드래그 사전
+# 새잎 · Chrome 웹페이지 읽기
 
-Chrome에서 단어를 드래그하면 **그 위치부터 소리 내어 읽거나, 선택한 단어의 뜻을 보여 줍니다.** 한국어와 영어 음성 합성, 사전 검색 모두 PC에서 실행됩니다.
+**▶ 읽기 시작**을 누르고 Chrome에서 단어를 드래그하세요. 그 위치부터 한국어와 영어로 읽고, 읽는 문단을 연두색으로 표시합니다. 음성 합성은 PC에서 실행됩니다.
 
-**[Windows x64용 새잎 v2.1.0 다운로드](https://github.com/Kfri-cloud/saeip/releases/download/v2.1.0/Saeip-v2.1.0-win-x64.zip)** · [릴리스와 체크섬](https://github.com/Kfri-cloud/saeip/releases/latest) · [그림 사용법](docs/guide.md) · [연습용 웹페이지](docs/practice.md)
+## Windows x64 다운로드
 
-![새잎 v2.1.0 상단 바. 왼쪽부터 잎사귀, 읽기 시작, 배속, 모드, 음량, 사전, 종료](docs/images/bar21.png)
+| 버전 | ZIP 다운로드 | 압축 해제 후 | 이런 분께 추천해요 |
+| --- | ---: | ---: | --- |
+| **[v1.0.1 Lite 경량판](https://github.com/Kfri-cloud/saeip/releases/download/v1.0.1/Saeip-Lite-v1.0.1-win-x64.zip)** | **416.8 MB** | 523.9 MB | 상단 바를 바로 열고 웹 글과 GitHub README를 듣고 싶은 분 |
+| **[v2.1.0 확장판](https://github.com/Kfri-cloud/saeip/releases/download/v2.1.0/Saeip-v2.1.0-win-x64.zip)** | **427.0 MB** | 537.6 MB | 읽다가 단어와 전공 개념을 찾아보거나 백그라운드 실행이 필요한 분 |
+
+**v1 Lite**는 기존 v1에 GitHub README를 읽을 때 화면이 갑자기 위로 튀는 문제만 수정했습니다. 배속·음량·목소리 조절, 문단 강조, 자동 스크롤, 컴공 명령어 발음, 영어 반복 듣기와 기본 학습 카드를 그대로 제공합니다.
+
+**v2는 기능과 사전 데이터가 늘어난 더 무거운 버전입니다.** ZIP은 약 10.2 MB, 압축을 풀면 약 13.7 MB 더 큽니다. 두 버전에 같은 오프라인 음성 모델이 들어 있어 경량판도 400 MB를 넘습니다. 용량은 1 MB를 100만 바이트로 계산한 파일 크기이며 실행 중 메모리 사용량은 비교하지 않았습니다.
+
+| v2 확장판의 추가 기능 | 사용 예시 |
+| --- | --- |
+| 한영·영한 드래그 사전 | 읽기를 멈추고 사전을 열어 apple이나 사과를 드래그합니다. 일반 어휘 49,849개 항목을 검색합니다. |
+| CS 사전 | CPU, BFS, git status 등 컴공 용어 245개의 발음과 뜻을 확인합니다. |
+| 머신러닝 모드 | 머신러닝 개념 84개와 수학·통계 41개를 함께 찾습니다. 분산을 선택하면 variance와 계산 예시가 나옵니다. |
+| 백그라운드 실행 | 시작할 때 상단 바를 띄우거나 알림 영역에만 표시할 수 있습니다. |
+
+[경량판 릴리스와 체크섬](https://github.com/Kfri-cloud/saeip/releases/tag/v1.0.1) · [확장판 릴리스와 체크섬](https://github.com/Kfri-cloud/saeip/releases/tag/v2.1.0) · [그림 사용법](docs/guide.md) · [연습용 웹페이지](docs/practice.md)
 
 ## 처음 사용하기
 
-1. ZIP **전체**를 풀고 Saeip 폴더의 **새잎.exe**를 실행하세요. Python과 음성 모델이 포함돼 있어 별도 계정이나 API 키가 필요 없습니다.
-2. **프로그램 아이콘 표시**를 선택하면 위와 같은 상단 바가 열립니다. 스피커에 ×가 보이면 음소거를 먼저 해제하세요.
-3. [연습용 글](docs/practice.md)에서 아래 동작을 해 보세요.
+1. 원하는 ZIP **전체**를 풀고 Saeip 폴더의 **새잎.exe**를 실행하세요. Python과 음성 모델이 포함돼 있어 별도 계정이나 API 키가 필요 없습니다.
+2. **v1 Lite**는 바로 상단 바가 열립니다. **v2**는 시작 창에서 **프로그램 아이콘 표시**를 고르세요. 스피커에 ×가 보이면 음소거를 해제하세요.
+3. **▶ 읽기 시작**을 누른 뒤 [연습용 글](docs/practice.md)에서 ‘천천히’를 드래그하세요. ‘천천히 걸었다’부터 들리면 **Esc**로 멈춰 보세요.
+
+![새잎 v2.1.0 상단 바. v1 Lite에는 사전 버튼이 없습니다.](docs/images/bar21.png)
 
 | 하고 싶은 일 | 상단 바에서 | Chrome에서 |
 | --- | --- | --- |
 | 본문 듣기 | **▶ 읽기 시작** 클릭 | ‘천천히’를 드래그하면 ‘천천히 걸었다’부터 이어서 읽습니다. |
-| 단어 뜻 찾기 | **Esc**로 읽기 정지 → 모드 선택 → **사전** 열기 | 단어나 짧은 표현을 드래그하면 검색 결과가 바뀝니다. |
-| 평소처럼 글 선택하기 | **Esc**로 읽기 정지 → 사전 닫기 | 글을 선택해 복사할 수 있습니다. |
+| 단어 뜻 찾기 · v2 전용 | **Esc**로 읽기 정지 → 모드 선택 → **사전** 열기 | 단어나 짧은 표현을 드래그하면 검색 결과가 바뀝니다. |
+| 평소처럼 글 선택하기 | **Esc**로 읽기 정지 → v2라면 열린 사전 닫기 | 글을 선택해 복사할 수 있습니다. |
 
 사전이 열려 있어도 읽기를 켜면 낭독이 우선합니다. 드래그를 놓쳤다면 글을 선택한 상태에서 **Ctrl + Alt + R**을 누르세요. 첫 재생은 음성 모델을 준비하느라 몇 초 걸릴 수 있습니다.
 
-## 모드별 사전
+## v2 확장판 · 모드별 사전
 
 상단 바에서 **컴공 ▾** 등 현재 모드 이름을 눌러 바꿉니다. 아래 표의 검색어를 이 페이지에서 바로 드래그해 보세요.
 
@@ -51,7 +69,7 @@ Chrome에서 단어를 드래그하면 **그 위치부터 소리 내어 읽거�
 
 </details>
 
-## 시작 방식과 종료
+## v2 확장판 · 시작 방식과 종료
 
 ![프로그램 아이콘 표시와 백그라운드 실행 선택 창](docs/images/boot21.png)
 
@@ -64,7 +82,7 @@ Chrome에서 단어를 드래그하면 **그 위치부터 소리 내어 읽거�
 
 읽는 문단에 연두색 배경이 표시됩니다. 문단이 아래로 내려가면 화면 가운데로 오도록 스크롤합니다. 자동 스크롤은 아래로만 이동하므로 앞부분을 다시 들으려면 직접 위로 올린 뒤 드래그하세요.
 
-컴공 모드에서는 링크에 표시된 글을 읽고 단독 웹 주소와 제목 옆 Permalink를 건너뜁니다. 링크 클릭은 브라우저에서 페이지를 이동시킬 수 있으니 일반 텍스트에서 드래그를 시작하세요. [v2.0.0의 스크롤 개선과 테스트](https://github.com/Kfri-cloud/saeip/releases/tag/v2.0.0)
+v2 컴공 모드에서는 링크에 표시된 글을 읽고 단독 웹 주소와 제목 옆 Permalink를 건너뜁니다. 링크 클릭은 브라우저에서 페이지를 이동시킬 수 있으니 일반 텍스트에서 드래그를 시작하세요. [v2.0.0의 스크롤 개선과 테스트](https://github.com/Kfri-cloud/saeip/releases/tag/v2.0.0)
 
 <details>
 <summary>문단 강조 예시 보기</summary>
@@ -100,7 +118,7 @@ Chrome에서 단어를 드래그하면 **그 위치부터 소리 내어 읽거�
 - Windows x64와 .NET Framework 4.8을 권장합니다. 앱은 코드 서명되지 않았습니다. 배포 파일의 SHA-256 값은 릴리스에 있습니다.
 - 모델은 PC에서 실행됩니다. 읽는 글을 음성 합성 서버로 보내지 않습니다. 설정과 직접 추가한 발음 규칙은 압축을 푼 폴더 안에 저장됩니다.
 - Windows 접근성 기능이 제공하는 텍스트와 서식에 따라 읽기, 강조, 스크롤 범위가 달라집니다. 이미지 속 글자, 일부 PDF와 특수 편집기는 지원되지 않을 수 있습니다. 본문 이후 댓글까지 읽을 수 있습니다.
-- 업데이트할 때는 기존 앱을 종료하고 새 ZIP을 다른 폴더에 푸세요. 기존 data/settings.txt, data/modes.txt, data/startup.txt 중 있는 파일만 새 data 폴더로 옮기면 설정을 유지합니다.
+- 업데이트할 때는 기존 앱을 종료하고 새 ZIP을 다른 폴더에 푸세요. 같은 판의 기존 data/settings.txt, data/modes.txt, data/startup.txt(v2 전용) 중 있는 파일만 새 data 폴더로 옮기면 설정을 유지합니다.
 
 ## 음성 모델과 사전 이용 조건
 
@@ -108,4 +126,4 @@ Chrome에서 단어를 드래그하면 **그 위치부터 소리 내어 읽거�
 
 미국 영어 발음 자료는 [CMUdict](https://github.com/cmusphinx/cmudict)를 사용합니다. [구성 요소와 라이선스 안내](NOTICE.txt)를 확인하세요.
 
-일반 어휘는 국립국어원 한국어기초사전 기반 [Literate Korean dictionary](https://literatelanguages.com/korean/dictionary/)를 변환했습니다. 해당 데이터베이스에는 [CC BY-SA 2.0 KR](https://creativecommons.org/licenses/by-sa/2.0/kr/)이 적용됩니다.
+v2 일반 어휘는 국립국어원 한국어기초사전 기반 [Literate Korean dictionary](https://literatelanguages.com/korean/dictionary/)를 변환했습니다. 해당 데이터베이스에는 [CC BY-SA 2.0 KR](https://creativecommons.org/licenses/by-sa/2.0/kr/)이 적용됩니다.

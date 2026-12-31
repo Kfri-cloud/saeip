@@ -22,7 +22,7 @@ Take your time. The train leaves in an hour.
 
 We can pick up where we left off. Would you like to read the next paragraph together?
 
-## 드래그 사전 연습
+## 드래그 사전 연습 · v2 전용
 
 Esc를 누르고 사전을 여세요. 각 모드에서 아래 단어를 하나씩 선택해 보세요.
 
