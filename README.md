@@ -1,10 +1,14 @@
+<p align="center">
+  <a href="https://raw.githubusercontent.com/Kfri-cloud/saeip/main/docs/images/Saeip-logo.png"><img src="docs/images/Saeip-logo.png" width="112" height="112" alt="새잎 로고 · 연두색 잎사귀 속 음성 파형"></a>
+</p>
+
 # 새잎 · 웹페이지 TTS 읽기
 
 Chrome에서 읽기 시작할 단어를 드래그하면 새잎이 그 위치부터 소리 내어 읽습니다. 지금 읽는 문단은 연두색으로 표시하고 문장이 화면 가운데 오도록 스크롤합니다.
 
 **[Windows x64 배포판 다운로드](https://github.com/Kfri-cloud/saeip/releases/latest/download/Saeip-v1.0.0-win-x64.zip)** · [릴리스와 체크섬](https://github.com/Kfri-cloud/saeip/releases/latest)
 
-**[그림으로 보는 상세 사용법](docs/guide.md)** · [Chrome에서 예문으로 연습하기](docs/practice.md)
+**[그림으로 보는 상세 사용법](docs/guide.md)** · [Chrome에서 예문으로 연습하기](docs/practice.md) · [로고 원본 PNG](https://raw.githubusercontent.com/Kfri-cloud/saeip/main/docs/images/Saeip-logo.png)
 
 ![새잎 읽기 예시. 천천히를 선택하면 그 단어부터 읽고 해당 문단 전체에 연두색이 표시됩니다.](docs/images/preview.png)
 
