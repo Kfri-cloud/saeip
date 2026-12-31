@@ -4,12 +4,22 @@ Chrome에서 읽기 시작할 단어를 드래그하면 새잎이 그 위치부�
 
 **[Windows x64 배포판 다운로드](https://github.com/Kfri-cloud/saeip/releases/latest/download/Saeip-v1.0.0-win-x64.zip)** · [릴리스와 체크섬](https://github.com/Kfri-cloud/saeip/releases/latest)
 
+**[그림으로 보는 상세 사용법](docs/guide.md)** · [Chrome에서 예문으로 연습하기](docs/practice.md)
+
+![새잎 읽기 예시. 천천히를 선택하면 그 단어부터 읽고 해당 문단 전체에 연두색이 표시됩니다.](docs/images/preview.png)
+
+*새잎 1.0.0 상단 바 캡처에 예문과 선택 영역을 함께 배치한 사용 예시입니다.*
+
 ## 처음 사용하기
 
 1. Windows 10 또는 11 x64에서 ZIP 전체를 쓰기 가능한 짧은 경로에 풉니다. 실행 파일과 옆의 폴더들을 함께 두세요.
 2. Saeip 폴더 안의 **새잎.exe**를 실행합니다. Python과 음성 모델이 포함되어 있어 별도 계정이나 API 키가 필요 없습니다.
 3. 화면 위 **▶ 읽기 시작**을 누르고 Chrome 본문에서 시작할 단어를 몇 글자 드래그합니다. 처음에는 모델을 준비하는 데 시간이 걸릴 수 있습니다.
 4. 드래그를 놓쳤다면 글을 선택한 상태에서 **Ctrl + Alt + R**을 누릅니다. **Esc** 또는 **■ 읽기 정지**로 멈춥니다. **×**로 종료합니다.
+
+![읽기 시작을 누르고 단어를 드래그한 다음 Esc로 멈추는 순서](docs/images/start.png)
+
+**직접 해 보기** · [이 글](docs/practice.md)에서 ‘천천히’를 선택하세요. 선택한 부분부터 다음 문단까지 이어서 들을 수 있습니다.
 
 ## 상단 바
 
@@ -20,6 +30,33 @@ Chrome에서 읽기 시작할 단어를 드래그하면 새잎이 그 위치부�
 | 컴공 | 명령어와 전공 용어 발음, 영어 공부 모드 전환, 사용자 발음 규칙 만들기 |
 | 영어 공부 | 구간 반복, 미국 영어 발음 검색, 뜻과 예문이 있는 학습 카드 150개 |
 | 스피커 | 새잎 음량 조절, 음소거 |
+
+## 설정별 화면 보기
+
+아래 제목을 누르면 실제 메뉴와 입력 예시가 펼쳐집니다.
+
+<details>
+<summary>배속 · 목소리 · 음량 · 자동 스크롤</summary>
+
+![배속과 음량 설정 방법](docs/images/sound.png)
+
+</details>
+
+<details>
+<summary>영어 공부 · 반복 듣기 · 영어 사전</summary>
+
+![영어 사전에서 예문 듣기](docs/images/study.png)
+
+</details>
+
+<details>
+<summary>새 모드 만들기 · 나만의 발음 등록</summary>
+
+![디자인 모드 발음 규칙 등록 예시](docs/images/custom.png)
+
+</details>
+
+[상세 사용법과 문제 해결 보기](docs/guide.md)
 
 ## 실행 환경과 제한
 
