@@ -8,6 +8,13 @@ func bridge(_ action:String,_ session:String,_ center:Bool)->NSAppleScript? {
     let js=script+"('\(action)','\(session)',\(center))"
     return NSAppleScript(source:"tell application id \"com.google.Chrome\"\nif (count of windows) is 0 then return \"{}\"\nreturn execute active tab of front window javascript \"\(js)\"\nend tell")
 }
+let rateChoices=["0.75×","0.9×","0.95×","1×","1.1×","1.25×"]
+func restoredRate(_ value:String?)->String {
+    guard let value=value else {return "1×"}
+    if rateChoices.contains(value){return value}
+    if ["1.5×","1.75×","2×"].contains(value){return "1.25×"}
+    return "1×"
+}
 let words=Words()
 if CommandLine.arguments.contains("--test"){
     for (q,c,w) in [("deadlock","컴공","교착"),("분산","머신러닝","variance"),("inflation","상식","인플레이션"),("beautiful","영어 공부","아름"),("사과","전체","apple"),("apple","영어 공부","사과")]{
@@ -87,8 +94,8 @@ class App:NSObject, NSApplicationDelegate, AVSpeechSynthesizerDelegate {
         play.contentTintColor = .systemGreen
         place(play,bar,59,40,112);place(pause,bar,174,40,86)
         mode.addItems(withTitles:["일반","컴공","영어 공부","머신러닝"])
-        rate.addItems(withTitles:["0.75×","0.9×","1×","1.1×","1.25×","1.5×","1.75×","2×"])
-        rate.selectItem(at:2)
+        rate.addItems(withTitles:rateChoices)
+        rate.selectItem(withTitle:"1×")
         place(mode,bar,265,40,110);place(rate,bar,380,40,78)
         place(button("사전",#selector(openBook)),bar,463,40,64)
         place(button("음성 설정",#selector(options)),bar,531,40,90)
@@ -147,10 +154,17 @@ class App:NSObject, NSApplicationDelegate, AVSpeechSynthesizerDelegate {
         repeatEnglish.state=prefs.bool(forKey:"repeat") ? .on : .off
         if let v=prefs.object(forKey:"volume") as? Double {volume.doubleValue=v}
         mode.selectItem(withTitle:prefs.string(forKey:"mode") ?? "일반")
-        rate.selectItem(withTitle:prefs.string(forKey:"rate") ?? "1×")
+        rate.selectItem(withTitle:restoredRate(prefs.string(forKey:"rate")))
         for control:NSControl in [mode,rate,volume,ko,en,background,repeatEnglish,center]{control.target=self;control.action = #selector(save)}
         if background.state != .on {show()}
         if CommandLine.arguments.contains("--ui-test"){
+            precondition(rate.itemTitles == ["0.75×","0.9×","0.95×","1×","1.1×","1.25×"])
+            for value in ["1.5×","1.75×","2×"] {
+                rate.selectItem(withTitle:restoredRate(value))
+                precondition(rate.titleOfSelectedItem=="1.25×")
+            }
+            precondition(restoredRate(nil)=="1×" && rateChoices.allSatisfy{restoredRate($0)==$0})
+            print("Six speed choices and legacy speed migration passed")
             openBook();query.stringValue="inflation";category.selectItem(withTitle:"상식");search()
             precondition(display.string.contains("인플레이션"))
             closeBook();options();closeOptions()
