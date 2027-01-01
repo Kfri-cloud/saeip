@@ -33,5 +33,14 @@ codesign --verify --strict --deep "$APP"
 "$EXE" --ui-test
 ditto -c -k --keepParent "$APP" build/Saeip-macOS-universal.zip
 cd build
-shasum -a 256 Saeip-macOS-universal.zip > SHA256SUMS.txt
+CHECK=$(mktemp -d)
+ditto -x -k Saeip-macOS-universal.zip "$CHECK"
+codesign --verify --strict --deep "$CHECK/새잎.app"
+"$CHECK/새잎.app/Contents/MacOS/Saeip" --test
+pkgbuild --component "$APP" --install-location /Applications --identifier cloud.kfri.saeip.mac --version 2.2.0.2 --ownership recommended Saeip-macOS-Setup.pkg
+pkgutil --expand-full Saeip-macOS-Setup.pkg "$CHECK/pkg"
+PACKED=$(find "$CHECK/pkg" -type f -path '*/Contents/MacOS/Saeip' -print -quit)
+test -n "$PACKED"
+cmp "$PACKED" "$EXE"
+shasum -a 256 Saeip-macOS-universal.zip Saeip-macOS-Setup.pkg > SHA256SUMS.txt
 

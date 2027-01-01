@@ -2,6 +2,7 @@ name: Mac beta
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - 'mac/**'
       - '!mac/*.md'
@@ -22,7 +23,8 @@ jobs:
         with:
           name: Saeip-Mac
           path: |
-            mac/build/*.zip
+            mac/build/Saeip-*.zip
+            mac/build/Saeip-*.pkg
             !mac/build/data.zip
             mac/build/SHA256SUMS.txt
           if-no-files-found: error

@@ -37,13 +37,14 @@ class App:NSObject, NSApplicationDelegate, AVSpeechSynthesizerDelegate {
     let ko=NSPopUpButton(), en=NSPopUpButton()
     let volume=NSSlider(value:0.9,minValue:0,maxValue:1,target:nil,action:nil)
     let query=NSSearchField(), display=NSTextView()
-    let hint=NSTextField(labelWithString:"Chrome에서 읽을 글을 열어 주세요.")
+    let hint=NSTextField(labelWithString:"글을 복사해 듣거나 Chrome에서 읽기를 시작하세요.")
     let center=NSButton(checkboxWithTitle:"읽는 문단을 화면 가운데로",target:nil,action:nil)
     let repeatEnglish=NSButton(checkboxWithTitle:"영어 공부 모드에서 두 번 읽기",target:nil,action:nil)
     let background=NSButton(checkboxWithTitle:"다음 실행 때 메뉴 막대에만 표시",target:nil,action:nil)
     lazy var play=button("▶  읽기 시작",#selector(toggle))
     lazy var pause=button("일시정지",#selector(pauseRead))
     let prefs=UserDefaults.standard
+    var copied=false
     var running=false, waiting=false, paused=false, busy=false
     var current:AVSpeechUtterance?, queue=[AVSpeechUtterance]()
     var id=UUID().uuidString, pronunciation="", lastCheck=Date.distantPast
@@ -102,7 +103,8 @@ class App:NSObject, NSApplicationDelegate, AVSpeechSynthesizerDelegate {
         place(button("−",#selector(hide)),bar,626,40,34)
         hint.lineBreakMode = .byTruncatingTail
         hint.textColor = .white
-        place(hint,bar,18,10,515,20)
+        place(hint,bar,18,10,373,20)
+        place(button("복사한 글 듣기",#selector(pasteRead)),bar,395,5,151)
         place(button("연결 방법",#selector(help)),bar,553,5,106)
         setup(book,444,374,"새잎 사전")
         place(label("새잎 사전"),book,18,334,100,23)
@@ -165,6 +167,8 @@ class App:NSObject, NSApplicationDelegate, AVSpeechSynthesizerDelegate {
             }
             precondition(restoredRate(nil)=="1×" && rateChoices.allSatisfy{restoredRate($0)==$0})
             print("Six speed choices and legacy speed migration passed")
+            copied=true;running=true;poll();precondition(running && copied)
+            stop();precondition(!running && !copied)
             openBook();query.stringValue="inflation";category.selectItem(withTitle:"상식");search()
             precondition(display.string.contains("인플레이션"))
             closeBook();options();closeOptions()
@@ -244,7 +248,7 @@ class App:NSObject, NSApplicationDelegate, AVSpeechSynthesizerDelegate {
         let re=try! NSRegularExpression(pattern:pattern)
         func chunk(_ range:NSRange,_ emphasis:Bool){
             var s=source.substring(with:range).trimmingCharacters(in:.whitespacesAndNewlines)
-            while !s.isEmpty && queue.count<256 {
+            while !s.isEmpty && (copied || queue.count<256) {
                 let text=String(s.prefix(400));s.removeFirst(text.count)
                 let english=text.range(of:"[가-힣]",options:.regularExpression)==nil && text.range(of:"[A-Za-z]",options:.regularExpression) != nil
                 add(words.spoken(text,selected,english),english,emphasis)
@@ -266,6 +270,7 @@ class App:NSObject, NSApplicationDelegate, AVSpeechSynthesizerDelegate {
     func advance(){
         if paused{return}
         if !queue.isEmpty {current=queue.removeFirst();speech.speak(current!)}
+        else if copied {stop();hint.stringValue="복사한 글을 다 읽었습니다."}
         else if running {waiting=true}
     }
     func speechSynthesizer(_ synthesizer:AVSpeechSynthesizer,didFinish utterance:AVSpeechUtterance){
@@ -280,6 +285,14 @@ class App:NSObject, NSApplicationDelegate, AVSpeechSynthesizerDelegate {
         if paused {speech.pauseSpeaking(at:.immediate)}
         else if current != nil {speech.continueSpeaking()} else {advance()}
     }
+    @objc func pasteRead(){
+        let text=NSPasteboard.general.string(forType:.string)?.trimmingCharacters(in:.whitespacesAndNewlines) ?? ""
+        guard !text.isEmpty else{hint.stringValue="먼저 글을 선택하고 ⌘C로 복사하세요.";return}
+        guard text.count<=10000 else{hint.stringValue="한 번에 10,000자까지 선택하세요.";return}
+        if book.isVisible {closeBook()}
+        stop();copied=true;running=true;play.title="■  읽기 정지"
+        read(Reply(status:"line",text:text,bold:nil,word:nil))
+    }
     @objc func toggle(){
         if running {stop();return}
         if book.isVisible {closeBook()}
@@ -287,7 +300,8 @@ class App:NSObject, NSApplicationDelegate, AVSpeechSynthesizerDelegate {
         hint.stringValue="Chrome에서 듣고 싶은 첫 단어를 드래그하세요."
     }
     func stop(){
-        let was=running
+        let was=running && !copied
+        copied=false
         silence();running=false;paused=false;waiting=false
         play.title="▶  읽기 시작";pause.title="일시정지"
         hint.stringValue="읽을 위치를 선택하려면 읽기 시작을 누르세요."
@@ -301,7 +315,7 @@ class App:NSObject, NSApplicationDelegate, AVSpeechSynthesizerDelegate {
         return try? JSONDecoder().decode(Reply.self,from:data)
     }
     func poll(){
-        if Date() < lastCheck || busy || paused || (!running && !book.isVisible){return}
+        if copied || Date() < lastCheck || busy || paused || (!running && !book.isVisible){return}
         if !chromeOpen {
             if running {stop();hint.stringValue="Chrome에서 일반 웹페이지를 먼저 열어 주세요."}
             return
