@@ -14,10 +14,10 @@ jobs:
             file: Saeip-Lite-v1.1.2-win-x64
             setup: 0308fa455694ec2fc47b471d7dd030e6dd0d970c895cc8f1ce42c587da75e5ff
             portable: c99db7846b59eaee167d2312db2b3a10c72c45e84cccf73a081d2132eeef2dd4
-          - tag: v2.2.2
-            file: Saeip-v2.2.2-win-x64
-            setup: 40d7feb353d05b1fb667b6414933b0072d363679de05b2018e8a20eac025ceed
-            portable: 45af19957be9a7d1d9a207bd032c30565a7813df9da8807b0ef6477288ed7d1d
+          - tag: v2.2.3
+            file: Saeip-v2.2.3-win-x64
+            setup: e77b0fcf6b16aa7a141137c5d40fa5f833d97817ea13100b2c2a7bc5beabb036
+            portable: c27905df50184ac4beba9796e7a7ca38744597f9603e1f954c945acfa70d0855
     steps:
       - name: Download and verify release files
         env:
