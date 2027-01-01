@@ -1,0 +1,44 @@
+name: Verify Windows packages
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - tag: v1.1.2
+            file: Saeip-Lite-v1.1.2-win-x64
+            setup: 0308fa455694ec2fc47b471d7dd030e6dd0d970c895cc8f1ce42c587da75e5ff
+            portable: c99db7846b59eaee167d2312db2b3a10c72c45e84cccf73a081d2132eeef2dd4
+          - tag: v2.2.2
+            file: Saeip-v2.2.2-win-x64
+            setup: 40d7feb353d05b1fb667b6414933b0072d363679de05b2018e8a20eac025ceed
+            portable: 45af19957be9a7d1d9a207bd032c30565a7813df9da8807b0ef6477288ed7d1d
+    steps:
+      - name: Download and verify release files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download ${{ matrix.tag }} --repo "${{ github.repository }}" --pattern '*.exe' --pattern '*.zip'
+          if ($LASTEXITCODE) {throw 'Download failed'}
+          if ((Get-FileHash '${{ matrix.file }}-Setup.exe').Hash -ne '${{ matrix.setup }}') {throw 'Setup hash mismatch'}
+          if ((Get-FileHash '${{ matrix.file }}.zip').Hash -ne '${{ matrix.portable }}') {throw 'ZIP hash mismatch'}
+      - name: Compare installation to ZIP and uninstall
+        run: |
+          $dest = Join-Path $env:RUNNER_TEMP 'SaeipCheck'
+          $proc = Start-Process -FilePath '.\${{ matrix.file }}-Setup.exe' -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART',"/DIR=`"$dest`"" -Wait -PassThru
+          if ($proc.ExitCode -ne 0) {throw "Install failed $($proc.ExitCode)"}
+          [IO.Compression.ZipFile]::ExtractToDirectory((Resolve-Path '${{ matrix.file }}.zip').Path, "$PWD\portable")
+          $root = (Resolve-Path portable\Saeip).Path
+          $files = Get-ChildItem $root -File -Recurse
+          foreach ($f in $files) {
+            $path = Join-Path $dest ([IO.Path]::GetRelativePath($root,$f.FullName))
+            if ((Get-FileHash -LiteralPath $f.FullName).Hash -ne (Get-FileHash -LiteralPath $path).Hash) {throw $path}
+          }
+          Write-Output "Verified $($files.Count) files"
+          $un = Start-Process "$dest\unins000.exe" -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -Wait -PassThru
+          if ($un.ExitCode -ne 0 -or (Test-Path "$dest\새잎.exe")) {throw 'Uninstall failed'}
