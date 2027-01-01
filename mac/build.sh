@@ -41,7 +41,7 @@ mkdir -p "$CHECK/root"
 ditto "$APP" "$CHECK/root/새잎.app"
 pkgbuild --analyze --root "$CHECK/root" "$CHECK/components.plist"
 /usr/libexec/PlistBuddy -c "Set :0:BundleIsRelocatable false" "$CHECK/components.plist"
-pkgbuild --root "$CHECK/root" --component-plist "$CHECK/components.plist" --install-location /Applications --identifier cloud.kfri.saeip.mac --version 2.2.0.2 --ownership recommended Saeip-macOS-Setup.pkg
+pkgbuild --root "$CHECK/root" --component-plist "$CHECK/components.plist" --install-location /Applications --identifier cloud.kfri.saeip.mac --version 2.2.0.3 --ownership recommended Saeip-macOS-Setup.pkg
 pkgutil --expand-full Saeip-macOS-Setup.pkg "$CHECK/pkg"
 find "$CHECK/pkg" -type f | head -40
 PACKED=$(find "$CHECK/pkg" -type f -name Saeip -print | head -n 1)

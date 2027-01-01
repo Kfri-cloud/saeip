@@ -10,11 +10,20 @@ function test(x){if(!x)throw Error('unexpected')}
 let go=a=>JSON.parse(run(a,'test',true));
 test(go('read').text==='CPU cache!');
 test(go('read').status==='wait');
+const target=document.querySelector("strong"),txt=target.firstChild;
+const rect=target.getBoundingClientRect(),x=rect.left+5,y=rect.top+4;
+function mouse(type,dx=0){target.dispatchEvent(new MouseEvent(type,{button:0,buttons:type==='mousedown'?1:0,bubbles:true,cancelable:true,clientX:x+dx,clientY:y}))}
+getSelection().setBaseAndExtent(txt,0,txt,5);
+mouse('dblclick');test(go('watch').status==='wait');
+mouse('mousedown');mouse('mouseup',-5);test(go('watch').status==='wait');
+mouse('dblclick');mouse('mousedown');mouse('mouseup',-65);
+test(go('watch').word==='cache');test(go('watch').status==='wait');
+test(CSS.highlights.has("saeip-line"));
 test(go('next').text==='RAM second.');
 test(!location.hash && CSS.highlights.has('saeip-line'));
 test(go('next').text==='inflation');
 test(go('next').status==='end'&&!CSS.highlights.has('saeip-line'));
-go('stop');test(go('lookup').word==='CPU');
+go('stop');test(go('lookup').word==='cache');
 document.body.dataset.result="passed"</script>"""
 with tempfile.TemporaryDirectory() as d:
     page=Path(d).resolve()/'test.html'

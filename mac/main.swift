@@ -129,7 +129,7 @@ class App:NSObject, NSApplicationDelegate, AVSpeechSynthesizerDelegate {
         scroll.documentView=display
         place(button("▶ 영어 발음",#selector(pronounce)),book,14,14,112)
         place(button("▶ 풀이 듣기",#selector(explain)),book,132,14,112)
-        place(button("멈춤",#selector(silence)),book,353,14,76)
+        place(button("멈춤",#selector(stopAudio)),book,353,14,76)
         setup(settings,396,342,"새잎 설정")
         place(label("음성 및 설정"),settings,20,301,200,24)
         place(button("닫기",#selector(closeOptions)),settings,312,298,68)
@@ -171,7 +171,18 @@ class App:NSObject, NSApplicationDelegate, AVSpeechSynthesizerDelegate {
             stop();precondition(!running && !copied)
             openBook();query.stringValue="inflation";category.selectItem(withTitle:"상식");search()
             precondition(display.string.contains("인플레이션"))
-            closeBook();options();closeOptions()
+            running=true;waiting=true
+            let session=id
+            liveLookup("GDP")
+            precondition(display.string.contains("국내 총생산") && running && waiting && id==session)
+            closeBook()
+            precondition(running && waiting && id==session)
+            mode.selectItem(withTitle:"컴공")
+            liveLookup("deadlock")
+            precondition(book.isVisible && display.string.contains("교착") && running && waiting && id==session)
+            closeBook();running=false;waiting=false
+            print("Live word pull, category and playback continuity passed")
+            options();closeOptions()
             var compileError:NSDictionary?
             guard bridge("read",id,true)?.compileAndReturnError(&compileError)==true else {fatalError("AppleScript compilation failed. \(String(describing:compileError))")}
             print("Floating bar, dictionary, settings smoke test passed")
@@ -196,7 +207,17 @@ class App:NSObject, NSApplicationDelegate, AVSpeechSynthesizerDelegate {
     @objc func hide(){bar.orderOut(nil);settings.orderOut(nil);if book.isVisible {closeBook()}}
     @objc func options(){settings.makeKeyAndOrderFront(nil)}
     @objc func closeOptions(){settings.orderOut(nil)}
+    func liveLookup(_ term:String){
+        if !book.isVisible {
+            category.selectItem(withTitle:selected=="일반" ? "전체" : selected)
+            if let f=NSScreen.main?.visibleFrame {book.setFrameTopLeftPoint(NSPoint(x:f.maxX-460,y:f.maxY-110))}
+            book.orderFrontRegardless()
+        }
+        query.stringValue=term
+        search()
+    }
     @objc func openBook(){
+        if running && !copied {liveLookup("");return}
         stop()
         category.selectItem(withTitle:selected=="일반" ? "전체" : selected)
         display.string="Chrome에서 단어를 선택하거나 위 검색창에 직접 입력하세요.\n\n상식 사전은 왼쪽 목록에서 상식을 고르세요."
@@ -205,12 +226,12 @@ class App:NSObject, NSApplicationDelegate, AVSpeechSynthesizerDelegate {
         book.makeKeyAndOrderFront(nil);book.makeFirstResponder(query)
         if let f=NSScreen.main?.visibleFrame {book.setFrameTopLeftPoint(NSPoint(x:f.maxX-460,y:f.maxY-110))}
     }
-    @objc func closeBook(){book.orderOut(nil);silence();id=UUID().uuidString}
+    @objc func closeBook(){book.orderOut(nil);if !running {silence();id=UUID().uuidString}}
     @objc func quit(){stop();NSApp.terminate(nil)}
     @objc func help(){
         let alert=NSAlert()
         alert.messageText="Chrome에서 새잎 연결하기"
-        alert.informativeText="1. Chrome에서 일반 웹페이지를 여세요.\n2. 보기 → 개발자 → Apple 이벤트의 자바스크립트 허용을 켜세요. 이 설정은 다른 자동화 앱에도 적용됩니다.\n3. 읽기 시작을 누르고 새잎의 Chrome 제어 요청을 허용한 뒤 첫 단어를 드래그하세요.\n\n사전은 읽기를 멈추고 엽니다. Chrome에서 선택하면 자동으로 찾습니다. 직접 입력은 Chrome 권한 없이도 됩니다.\n\n막대를 숨긴 뒤에는 메뉴 막대의 🌱 새잎을 누르세요."
+        alert.informativeText="1. Chrome에서 일반 웹페이지를 여세요.\n2. 보기 → 개발자 → Apple 이벤트의 자바스크립트 허용을 켜세요. 이 설정은 다른 자동화 앱에도 적용됩니다.\n3. 읽기 시작을 누르고 새잎의 Chrome 제어 요청을 허용한 뒤 첫 단어를 드래그하세요.\n\n읽는 중에는 단어를 더블클릭한 뒤 선택한 글자를 다시 눌러 왼쪽으로 당기세요. 읽기를 멈춘 뒤에는 사전을 열고 단어를 선택하세요. 직접 입력은 Chrome 권한 없이도 됩니다.\n\n막대를 숨긴 뒤에는 메뉴 막대의 🌱 새잎을 누르세요."
         NSApp.activate(ignoringOtherApps:true)
         alert.runModal()
     }
@@ -223,7 +244,8 @@ class App:NSObject, NSApplicationDelegate, AVSpeechSynthesizerDelegate {
     @objc func pronounce(){single(pronunciation,true)}
     @objc func explain(){single(String(display.string.components(separatedBy:"\n\n")[0].prefix(600)),false)}
     @objc func preview(){stop();add("안녕하세요. 새잎과 함께 읽어 볼까요?",false,false);add("Let's read together.",true,false);advance()}
-    func single(_ s:String,_ english:Bool){silence();if !s.isEmpty{add(s,english,false);advance()}}
+    func single(_ s:String,_ english:Bool){if running {stop()}else{silence()};if !s.isEmpty{add(s,english,false);advance()}}
+    @objc func stopAudio(){if running {stop()}else{silence()}}
     @objc func silence(){current=nil;queue.removeAll();speech.stopSpeaking(at:.immediate)}
     func add(_ s:String,_ english:Bool,_ bold:Bool){
         let u=AVSpeechUtterance(string:s)
@@ -335,7 +357,7 @@ class App:NSObject, NSApplicationDelegate, AVSpeechSynthesizerDelegate {
         }
         switch reply.status{
         case "line":read(reply)
-        case "word":query.stringValue=reply.word ?? "";search()
+        case "word":if let word=reply.word,!word.isEmpty,word.count<=90 {liveLookup(word)}
         case "end":stop();hint.stringValue="읽기가 끝났습니다."
         default:break
         }

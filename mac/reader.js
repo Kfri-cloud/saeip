@@ -2,19 +2,49 @@
  const key="__saeipReaderBeta", empty=()=>JSON.stringify({status:"wait"});
  let state=window[key];
  const clear=()=>{CSS.highlights.delete("saeip-line");document.querySelector("style[data-saeip-mark]")?.remove()};
- if(action==="stop"){if(state?.id===session){clear();delete window[key]}return empty()}
+ if(action==="stop"){if(state?.id===session){state.cleanup?.abort();clear();delete window[key]}return empty()}
  if(!/^https?:$|^file:$/.test(location.protocol))return JSON.stringify({status:"restricted"});
  const sel=getSelection(),range=sel.rangeCount?sel.getRangeAt(0):null;
  const node=range?.startContainer, start=range?.startOffset, chosen=sel.toString().trim();
  const editable=node?.parentElement?.closest("input,textarea,[contenteditable=true]");
  if(!state||state.id!==session){
    if(action==="next"||action==="watch")return JSON.stringify({status:"end"});
-   clear();state=window[key]={id:session,lines:[],pos:-1};
+   state?.cleanup?.abort();clear();state=window[key]={id:session,lines:[],pos:-1};
  }
  if(action==="read"&&!state.cleanup){
-   state.cleanup=true;
-   document.addEventListener("visibilitychange",()=>{if(document.hidden && window[key]===state){clear();delete window[key]}},{once:true});
+   state.cleanup=new AbortController();
+   const options={capture:true,signal:state.cleanup.signal};
+   // Double-click selects a word. Only a second press on that selection can pull it.
+   document.addEventListener("dblclick",e=>{
+     const s=getSelection(),word=s.toString().trim();
+     if(state.pos<0||e.button!==0||!s.rangeCount||!word||word.length>90||/\s/.test(word)||
+        e.target.closest("input,textarea,[contenteditable=true]"))return;
+     const r=s.getRangeAt(0);
+     state.last=r.startContainer;state.start=r.startOffset;state.word=word;
+     state.candidate={word,r:r.cloneRange()};
+   },options);
+   document.addEventListener("mousedown",e=>{
+     state.pull=null;
+     const item=state.candidate;state.candidate=null;
+     if(!item||e.button!==0||getSelection().toString().trim()!==item.word)return;
+     if(!Array.from(item.r.getClientRects()).some(b=>e.clientX>=b.left-2&&e.clientX<=b.right+2&&e.clientY>=b.top-2&&e.clientY<=b.bottom+2))return;
+     e.preventDefault();
+     state.pull={x:e.clientX,word:item.word};
+   },options);
+   document.addEventListener("mousemove",e=>{if(state.pull&&!(e.buttons&1))state.pull=null},options);
+   document.addEventListener("dragstart",e=>{if(state.pull)e.preventDefault()},options);
+   document.addEventListener("mouseup",e=>{
+     if(state.pull&&e.button===0&&state.pull.x-e.clientX>=12)state.lookup=state.pull.word;
+     state.pull=null;
+   },options);
+   window.addEventListener("blur",()=>{state.pull=null;state.candidate=null},options);
+   document.addEventListener("visibilitychange",()=>{if(document.hidden && window[key]===state){state.cleanup?.abort();clear();delete window[key]}},{signal:state.cleanup.signal});
  }
+ if(state.lookup){
+   const word=state.lookup;delete state.lookup;
+   return JSON.stringify({status:"word",word})
+ }
+ if(state.pull)return empty();
  if(action!=="next"){
    if(document.querySelector(":active:not(html,body)")||editable)return empty();
    if(!chosen){state.last=null;return empty()}
