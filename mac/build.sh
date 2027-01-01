@@ -37,9 +37,14 @@ CHECK=$(mktemp -d)
 ditto -x -k Saeip-macOS-universal.zip "$CHECK"
 codesign --verify --strict --deep "$CHECK/새잎.app"
 "$CHECK/새잎.app/Contents/MacOS/Saeip" --test
-pkgbuild --component "$APP" --install-location /Applications --identifier cloud.kfri.saeip.mac --version 2.2.0.2 --ownership recommended Saeip-macOS-Setup.pkg
+mkdir -p "$CHECK/root"
+ditto "$APP" "$CHECK/root/새잎.app"
+pkgbuild --analyze --root "$CHECK/root" "$CHECK/components.plist"
+/usr/libexec/PlistBuddy -c "Set :0:BundleIsRelocatable false" "$CHECK/components.plist"
+pkgbuild --root "$CHECK/root" --component-plist "$CHECK/components.plist" --install-location /Applications --identifier cloud.kfri.saeip.mac --version 2.2.0.2 --ownership recommended Saeip-macOS-Setup.pkg
 pkgutil --expand-full Saeip-macOS-Setup.pkg "$CHECK/pkg"
-PACKED=$(find "$CHECK/pkg" -type f -path '*/Contents/MacOS/Saeip' -print -quit)
+find "$CHECK/pkg" -type f | head -40
+PACKED=$(find "$CHECK/pkg" -type f -name Saeip -print | head -n 1)
 test -n "$PACKED"
 cmp "$PACKED" "$EXE"
 shasum -a 256 Saeip-macOS-universal.zip Saeip-macOS-Setup.pkg > SHA256SUMS.txt
