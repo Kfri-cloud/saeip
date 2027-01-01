@@ -1,30 +1,39 @@
 # 새잎 · Chrome 웹페이지 읽기
 
-[![새잎 홍보 영상 미리보기 · 클릭하면 전체 MP4를 다운로드합니다](https://raw.githubusercontent.com/Kfri-cloud/saeip/main/docs/images/saeip-promo.gif)](https://github.com/Kfri-cloud/saeip/releases/download/v1.0.0/Saeip-promo-ko.mp4)
+<a href="https://github.com/Kfri-cloud/saeip/releases/download/v1.0.0/Saeip-promo-ko.mp4"><img src="https://raw.githubusercontent.com/Kfri-cloud/saeip/main/docs/images/saeip-promo.gif" width="460" alt="새잎 홍보 영상 무음 미리보기 · 클릭하면 전체 영상 다운로드"></a>
 
 **[홍보 영상 다운로드 · 2분 3초 · MP4 · 8.8 MB](https://github.com/Kfri-cloud/saeip/releases/download/v1.0.0/Saeip-promo-ko.mp4)**　·　[한국어 자막 SRT](https://github.com/Kfri-cloud/saeip/releases/download/v1.0.0/Saeip-promo-ko.srt)
 
-위 15초 미리보기는 무음입니다. 전체 영상에는 한국어 내레이션과 자막이 들어 있습니다.
-
-`00:08` 버전 선택　·　`00:17` Mac 연결　·　`00:30` 읽기　·　`00:51` 음성 설정　·　`01:04` 사전 사용법
-
-[통합 배포 페이지](https://github.com/Kfri-cloud/saeip/releases/tag/v1.0.0) · [처음 사용하기](#처음-사용하기) · [사전 사용법](#사전-사용법) · [상식 사전](#상식-사전)
-
 ## 새잎 다운로드
 
-**Windows**에서 주로 글을 듣는다면 **v1 경량판**, 웹에서 단어 뜻도 바로 찾으려면 **v2 확장판**을 고르세요. **macOS는 v2 확장판 베타만 제공합니다.**
+> **둘 중 하나만 받으세요**
+>
+> 자주 쓰는 컴퓨터라면 **설치형**을, 바로 실행하려면 **무설치 ZIP**을 선택하세요.
 
-| 운영체제 | 다운로드 | 용량 |
-| --- | --- | ---: |
-| Windows x64 | [v1.1.1 경량판 · ZIP](https://github.com/Kfri-cloud/saeip/releases/download/v1.1.1/Saeip-Lite-v1.1.1-win-x64.zip) | 416.8 MB |
-| Windows x64 | [v2.2.0 확장판 · ZIP](https://github.com/Kfri-cloud/saeip/releases/download/v2.2.0/Saeip-v2.2.0-win-x64.zip) | 427.0 MB |
-| macOS 13 이상 · Apple Silicon 및 Intel | [v2 확장판 베타 1 · ZIP](https://github.com/Kfri-cloud/saeip/releases/download/mac-v2.2.0-beta.1/Saeip-macOS-universal.zip) | 11.6 MB |
+| 운영체제와 버전 | 설치형 | 무설치형 |
+| --- | --- | --- |
+| Windows x64 · v1 경량판 | **[EXE 다운로드](https://github.com/Kfri-cloud/saeip/releases/download/v1.1.2/Saeip-Lite-v1.1.2-win-x64-Setup.exe)** · 410.6 MB | **[ZIP 다운로드](https://github.com/Kfri-cloud/saeip/releases/download/v1.1.2/Saeip-Lite-v1.1.2-win-x64.zip)** · 416.8 MB |
+| Windows x64 · v2 확장판 | **[EXE 다운로드](https://github.com/Kfri-cloud/saeip/releases/download/v2.2.2/Saeip-v2.2.2-win-x64-Setup.exe)** · 415.6 MB | **[ZIP 다운로드](https://github.com/Kfri-cloud/saeip/releases/download/v2.2.2/Saeip-v2.2.2-win-x64.zip)** · 427.0 MB |
+| macOS 13+ · v2 베타 2 | **[PKG 다운로드](https://github.com/Kfri-cloud/saeip/releases/download/mac-v2.2.0-beta.2/Saeip-macOS-Setup.pkg)** · 11.6 MB | **[ZIP 다운로드](https://github.com/Kfri-cloud/saeip/releases/download/mac-v2.2.0-beta.2/Saeip-macOS-universal.zip)** · 11.6 MB |
+
+**Windows**에서 읽기 위주라면 **v1**, 드래그 사전까지 쓰려면 **v2**를 선택하세요. **Mac은 v2 베타만** 제공하며 Apple Silicon과 Intel 모두 지원합니다.
+
+[Windows v1 체크섬](https://github.com/Kfri-cloud/saeip/releases/download/v1.1.2/SHA256SUMS.txt) · [Windows v2 체크섬](https://github.com/Kfri-cloud/saeip/releases/download/v2.2.2/SHA256SUMS.txt) · [Mac 체크섬](https://github.com/Kfri-cloud/saeip/releases/download/mac-v2.2.0-beta.2/SHA256SUMS.txt)
 
 ## 처음 사용하기
 
-1. **앱을 실행하세요.** Windows에서는 ZIP을 모두 풀고 `Saeip` 폴더의 `새잎.exe`를 엽니다. v2를 처음 켜면 **프로그램 아이콘 표시**를 선택하세요. Mac에서는 `새잎.app`을 응용 프로그램으로 옮긴 뒤 [Chrome 연결 방법](https://github.com/Kfri-cloud/saeip/blob/main/mac/README.md#처음-실행하기)을 따라 주세요. Mac 베타는 Apple 공증을 받지 않았습니다.
-2. **듣고 싶은 곳을 고르세요.** Chrome에서 [연습 글](https://github.com/Kfri-cloud/saeip/blob/main/docs/practice.md)을 열고 상단 바의 **▶ 읽기 시작**을 누른 뒤 ‘천천히’를 드래그하세요. ‘천천히 걸었다’부터 읽고 현재 문단이 연두색으로 표시됩니다.
-3. **속도와 음량을 맞추세요.** Windows에서는 배속 메뉴와 스피커 버튼을, Mac에서는 배속 메뉴와 **음성 설정**을 사용하세요. 멈추려면 Windows에서 **Esc**, Mac에서 **읽기 정지**를 누르세요.
+- **설치형**　Windows는 Setup.exe → 시작 메뉴의 새잎, Mac은 PKG → 응용 프로그램의 새잎을 여세요.
+- **무설치형**　ZIP을 모두 풀고 Windows는 `Saeip → 새잎.exe`, Mac은 `새잎.app`을 바로 여세요.
+- **Chrome 읽기**　**▶ 읽기 시작 → 첫 단어 드래그**. 읽는 문단이 연두색으로 표시됩니다. Windows는 **Esc**, Mac은 **읽기 정지**로 멈춥니다.
+- **Mac에서 바로 듣기**　글을 **⌘C**로 복사하고 **복사한 글 듣기**를 누르세요. 웹 문단 강조와 자동 스크롤은 [Chrome 연결](https://github.com/Kfri-cloud/saeip/blob/main/mac/README.md#처음-실행하기)이 필요합니다.
+
+**배속은 최대 1.25배**입니다. 0.75× · 0.9× · 0.95× · 1× · 1.1× · 1.25× 중 선택하세요. 기존 1.5배속 이상 설정은 1.25배속으로 열립니다.
+
+[연습 글 열기](https://github.com/Kfri-cloud/saeip/blob/main/docs/practice.md) · [Windows 그림 안내](https://github.com/Kfri-cloud/saeip/blob/main/docs/guide.md) · [Mac 안내](https://github.com/Kfri-cloud/saeip/blob/main/mac/README.md) · [사전 예시 4개](https://github.com/Kfri-cloud/saeip#사전-사용법)
+
+Windows 배포 파일과 Mac PKG에는 코드 서명이 없으며 Mac 베타는 Apple 공증을 받지 않았습니다. 영상과 그림에는 이전 배속 목록이 보입니다.
+
+[통합 배포 페이지](https://github.com/Kfri-cloud/saeip/releases/tag/v1.0.0) · [상식 사전](#상식-사전) · [사전 사용법](#사전-사용법)
 
 ### 단어 뜻 찾기
 
@@ -38,17 +47,15 @@
 
 v2에서는 컴공의 `deadlock`, 머신러닝의 `분산`, 상식의 `inflation`도 찾아보세요.
 
-[그림으로 보는 Windows 사용법](https://github.com/Kfri-cloud/saeip/blob/main/docs/guide.md) · [Mac 사용법](https://github.com/Kfri-cloud/saeip/blob/main/mac/README.md) · [사전 시연 4개](https://github.com/Kfri-cloud/saeip#사전-사용법)
-
 ## macOS 다운로드
 
-[Mac v2 베타 릴리스와 체크섬](https://github.com/Kfri-cloud/saeip/releases/tag/mac-v2.2.0-beta.1) · [설치와 권한 설정](mac/README.md)
+[Mac v2 베타 릴리스와 체크섬](https://github.com/Kfri-cloud/saeip/releases/tag/mac-v2.2.0-beta.2) · [실행과 권한 설정](mac/README.md)
 
 macOS 13 이상에서 Apple Silicon과 Intel 모두 같은 앱을 사용합니다. Mac에 설치된 한국어·영어 음성으로 읽습니다. Chrome의 **보기 → 개발자 → Apple 이벤트의 자바스크립트 허용**을 켜고 새잎의 Chrome 제어 요청을 승인하세요. 이 설정은 다른 자동화 앱에도 영향을 줍니다.
 
 ## Windows x64 다운로드
 
-[경량판 릴리스와 체크섬](https://github.com/Kfri-cloud/saeip/releases/tag/v1.1.1) · [확장판 릴리스와 체크섬](https://github.com/Kfri-cloud/saeip/releases/tag/v2.2.0) · [v1 시연](#v1-lite-사용법)
+[경량판 릴리스와 체크섬](https://github.com/Kfri-cloud/saeip/releases/tag/v1.1.2) · [확장판 릴리스와 체크섬](https://github.com/Kfri-cloud/saeip/releases/tag/v2.2.2) · [v1 시연](#v1-lite-사용법)
 
 ![Windows v2 상단 바](docs/images/bar21.png)
 
@@ -195,7 +202,7 @@ v2 컴공 모드에서는 링크에 표시된 글을 읽고 단독 웹 주소와
 
 ## 목소리와 읽기 설정
 
-배속 메뉴에서 **0.75~2배**, 목소리 10종, 자동 스크롤을 설정합니다. 스피커로 새잎의 음량만 조절할 수 있습니다. 영어 공부 모드에서는 구간 반복을 켤 수 있습니다. 이전 버전에서 저장한 모드는 계속 선택하고 발음을 편집할 수 있습니다.
+배속 메뉴에서 **0.75~1.25배**, 목소리 10종, 자동 스크롤을 설정합니다. 스피커로 새잎의 음량만 조절할 수 있습니다. 영어 공부 모드에서는 구간 반복을 켤 수 있습니다. 이전 버전에서 저장한 모드는 계속 선택하고 발음을 편집할 수 있습니다.
 
 <details>
 <summary>배속 · 목소리 · 음량 · 자동 스크롤</summary>
