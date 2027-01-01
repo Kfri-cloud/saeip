@@ -13,12 +13,16 @@
 | 운영체제와 버전 | 설치형 | 무설치형 |
 | --- | --- | --- |
 | Windows x64 · v1 경량판 | **[EXE 다운로드](https://github.com/Kfri-cloud/saeip/releases/download/v1.1.2/Saeip-Lite-v1.1.2-win-x64-Setup.exe)** · 410.6 MB | **[ZIP 다운로드](https://github.com/Kfri-cloud/saeip/releases/download/v1.1.2/Saeip-Lite-v1.1.2-win-x64.zip)** · 416.8 MB |
-| Windows x64 · v2 확장판 | **[EXE 다운로드](https://github.com/Kfri-cloud/saeip/releases/download/v2.2.2/Saeip-v2.2.2-win-x64-Setup.exe)** · 415.6 MB | **[ZIP 다운로드](https://github.com/Kfri-cloud/saeip/releases/download/v2.2.2/Saeip-v2.2.2-win-x64.zip)** · 427.0 MB |
-| macOS 13+ · v2 베타 2 | **[PKG 다운로드](https://github.com/Kfri-cloud/saeip/releases/download/mac-v2.2.0-beta.2/Saeip-macOS-Setup.pkg)** · 11.6 MB | **[ZIP 다운로드](https://github.com/Kfri-cloud/saeip/releases/download/mac-v2.2.0-beta.2/Saeip-macOS-universal.zip)** · 11.6 MB |
+| Windows x64 · v2 확장판 | **[EXE 다운로드](https://github.com/Kfri-cloud/saeip/releases/download/v2.2.3/Saeip-v2.2.3-win-x64-Setup.exe)** · 415.6 MB | **[ZIP 다운로드](https://github.com/Kfri-cloud/saeip/releases/download/v2.2.3/Saeip-v2.2.3-win-x64.zip)** · 427.0 MB |
+| macOS 13+ · v2 베타 3 | **[PKG 다운로드](https://github.com/Kfri-cloud/saeip/releases/download/mac-v2.2.0-beta.3/Saeip-macOS-Setup.pkg)** · 11.6 MB | **[ZIP 다운로드](https://github.com/Kfri-cloud/saeip/releases/download/mac-v2.2.0-beta.3/Saeip-macOS-universal.zip)** · 11.6 MB |
 
 **Windows**에서 읽기 위주라면 **v1**, 드래그 사전까지 쓰려면 **v2**를 선택하세요. **Mac은 v2 베타만** 제공하며 Apple Silicon과 Intel 모두 지원합니다.
 
-[Windows v1 체크섬](https://github.com/Kfri-cloud/saeip/releases/download/v1.1.2/SHA256SUMS.txt) · [Windows v2 체크섬](https://github.com/Kfri-cloud/saeip/releases/download/v2.2.2/SHA256SUMS.txt) · [Mac 체크섬](https://github.com/Kfri-cloud/saeip/releases/download/mac-v2.2.0-beta.2/SHA256SUMS.txt)
+**재생 중 뜻 찾기 · Windows v2와 Mac v2**
+
+Chrome에서 글을 듣다가 단어를 **더블클릭**하세요. 선택된 단어 위에서 왼쪽 버튼을 **다시 꾹 누르고 왼쪽으로 당겼다가 놓으면** 읽던 문단을 계속 들으면서 뜻을 볼 수 있습니다. 사전이 닫혀 있으면 자동으로 열리고, 이미 열려 있으면 선택한 분류에서 검색합니다. 일반 드래그는 새 위치부터 읽습니다.
+
+[Windows v1 체크섬](https://github.com/Kfri-cloud/saeip/releases/download/v1.1.2/SHA256SUMS.txt) · [Windows v2 체크섬](https://github.com/Kfri-cloud/saeip/releases/download/v2.2.3/SHA256SUMS.txt) · [Mac 체크섬](https://github.com/Kfri-cloud/saeip/releases/download/mac-v2.2.0-beta.3/SHA256SUMS.txt)
 
 ## 처음 사용하기
 
@@ -43,19 +47,19 @@ Windows 배포 파일과 Mac PKG에는 코드 서명이 없으며 Mac 베타는 
 | --- | --- |
 | Windows v1 | **영어 공부 → 영어 사전 · 예문 듣기**에서 직접 입력합니다. 영어 사전만 있습니다. |
 | Windows v2 | **영어 공부 → 사전**을 엽니다. 단어를 **더블클릭**하고 선택된 글자 위에서 왼쪽 버튼을 다시 **꾹 누른 채 왼쪽으로 당겼다가 놓으세요.** |
-| Mac v2 | **사전 → 영어 공부**를 고릅니다. Chrome에서 단어를 더블클릭하거나 드래그해 선택하면 바로 검색됩니다. |
+| Mac v2 | 읽기가 멈춘 상태에서 **사전 → 영어 공부**를 고릅니다. Chrome에서 단어를 더블클릭하거나 드래그해 선택하면 바로 검색됩니다. |
 
 v2에서는 컴공의 `deadlock`, 머신러닝의 `분산`, 상식의 `inflation`도 찾아보세요.
 
 ## macOS 다운로드
 
-[Mac v2 베타 릴리스와 체크섬](https://github.com/Kfri-cloud/saeip/releases/tag/mac-v2.2.0-beta.2) · [실행과 권한 설정](mac/README.md)
+[Mac v2 베타 릴리스와 체크섬](https://github.com/Kfri-cloud/saeip/releases/tag/mac-v2.2.0-beta.3) · [실행과 권한 설정](mac/README.md)
 
 macOS 13 이상에서 Apple Silicon과 Intel 모두 같은 앱을 사용합니다. Mac에 설치된 한국어·영어 음성으로 읽습니다. Chrome의 **보기 → 개발자 → Apple 이벤트의 자바스크립트 허용**을 켜고 새잎의 Chrome 제어 요청을 승인하세요. 이 설정은 다른 자동화 앱에도 영향을 줍니다.
 
 ## Windows x64 다운로드
 
-[경량판 릴리스와 체크섬](https://github.com/Kfri-cloud/saeip/releases/tag/v1.1.2) · [확장판 릴리스와 체크섬](https://github.com/Kfri-cloud/saeip/releases/tag/v2.2.2) · [v1 시연](#v1-lite-사용법)
+[경량판 릴리스와 체크섬](https://github.com/Kfri-cloud/saeip/releases/tag/v1.1.2) · [확장판 릴리스와 체크섬](https://github.com/Kfri-cloud/saeip/releases/tag/v2.2.3) · [v1 시연](#v1-lite-사용법)
 
 ![Windows v2 상단 바](docs/images/bar21.png)
 
@@ -70,7 +74,7 @@ v1은 일반·컴공·영어 공부 모드와 영어 학습 카드 150개를 제
 
 | v2 확장판의 추가 기능 | 사용 예시 |
 | --- | --- |
-| 한영·영한 드래그 사전 | 읽기를 멈추고 사전을 열어 apple이나 사과를 드래그합니다. 일반 어휘 49,849개 항목을 검색합니다. |
+| 한영·영한 드래그 사전 | 재생 중 apple이나 사과를 더블클릭하고 왼쪽으로 당깁니다. 일반 어휘 49,849개 항목을 검색합니다. |
 | CS 사전 | CPU, BFS, git status 등 컴공 용어 245개의 발음과 뜻을 확인합니다. |
 | 머신러닝 모드 | 머신러닝 개념 84개와 수학·통계 41개를 함께 찾습니다. 분산을 선택하면 variance와 계산 예시가 나옵니다. |
 | 백그라운드 실행 | 시작할 때 상단 바를 띄우거나 알림 영역에만 표시할 수 있습니다. |
@@ -81,7 +85,7 @@ v1은 일반·컴공·영어 공부 모드와 영어 학습 카드 150개를 제
 
 ## 상식 사전
 
-**v2 확장판**에서는 현재 모드 이름을 누르고 **상식 사전 · 13개 분야**를 선택하세요. 사전 창의 분류 목록에서도 열 수 있습니다. 본문 읽기를 멈춘 뒤 Chrome에서 단어를 드래그하면 자동으로 검색합니다. **일반 어휘**는 한영·영한 검색용이고 **상식 사전**에는 개념별 짧은 설명이 있습니다.
+**v2 확장판**에서는 현재 모드 이름을 누르고 **상식 사전 · 13개 분야**를 선택하세요. 사전 창의 분류 목록에서도 열 수 있습니다. 본문 읽기가 멈춰 있을 때도 Chrome에서 단어를 드래그하면 자동으로 검색합니다. **일반 어휘**는 한영·영한 검색용이고 **상식 사전**에는 개념별 짧은 설명이 있습니다.
 
 ![v2 확장판의 상식 사전에서 광년 검색](docs/images/general-full.png)
 
@@ -109,7 +113,7 @@ v1은 일반·컴공·영어 공부 모드와 영어 학습 카드 150개를 제
 
 **더블클릭으로 단어 선택 → 선택된 글자 위에서 왼쪽 버튼을 꾹 누르기 → 왼쪽으로 당겨 놓기**
 
-1. **v2 확장판**에서 **Esc**로 읽기를 멈추세요. 상단 바에서 원하는 모드를 고르고 **사전**을 엽니다.
+1. **재생 중**에는 바로 2단계로 가세요. **읽기가 멈춘 상태**라면 영상처럼 원하는 모드를 고르고 **사전**을 엽니다.
 2. Chrome에서 단어를 두 번 클릭하세요. 단어가 파랗게 선택되면 그 위에서 마우스 왼쪽 버튼을 다시 누르세요.
 3. 누른 채 왼쪽으로 당겼다가 놓으면 오른쪽 사전에서 뜻을 볼 수 있습니다. **영어 발음 듣기**로 소리도 확인하세요.
 
